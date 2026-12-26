@@ -1,0 +1,302 @@
+{
+  "ranAt": "2026-12-26T10:24:43.360Z",
+  "target": "https://evertrust-probate.web.app",
+  "unit": {
+    "passed": 38,
+    "failed": 0
+  },
+  "claims": [
+    {
+      "id": "01",
+      "name": "Estates",
+      "pass": true,
+      "detail": "Created, edited, searched and filtered an estate; it remained after reload"
+    },
+    {
+      "id": "02",
+      "name": "Recalculation",
+      "pass": true,
+      "detail": "Distributable moved from $1,100,000 to $1,110,000; allocations became $444,000, $388,500 and $277,500"
+    },
+    {
+      "id": "03",
+      "name": "Invalid shares",
+      "pass": true,
+      "detail": "Request review was disabled at 90% and enabled at 100%"
+    },
+    {
+      "id": "04",
+      "name": "Property simulation",
+      "pass": true,
+      "detail": "Simulated $1,025,000 with $410,000, $358,750 and $256,250; the record stayed at $850,000"
+    },
+    {
+      "id": "05",
+      "name": "Extraction",
+      "pass": true,
+      "detail": "Found names, $5,000 and June 2, 2021 with source sentences"
+    },
+    {
+      "id": "06",
+      "name": "Estate review",
+      "pass": true,
+      "detail": "All three finding types appeared, and a citation opened its document"
+    },
+    {
+      "id": "07",
+      "name": "Tasks",
+      "pass": true,
+      "detail": "Dashboard count went 4, 5, 4, 5"
+    },
+    {
+      "id": "08",
+      "name": "Communications",
+      "pass": true,
+      "detail": "Downloaded olivia-whitmore-update.txt with the edit and only Olivia's allocation"
+    },
+    {
+      "id": "09",
+      "name": "Scenarios",
+      "pass": true,
+      "detail": "Saved, reopened and exported eleanor-whitmore-judge-claim-test.csv"
+    },
+    {
+      "id": "10",
+      "name": "Reminder threshold",
+      "pass": true,
+      "detail": "Deadline alerts: 10 at 7 days, 21 at 30 days, 2 at 1 day"
+    },
+    {
+      "id": "11",
+      "name": "Audit",
+      "pass": true,
+      "detail": "Search narrowed 5 events to 1; CSV and JSON downloaded"
+    },
+    {
+      "id": "12",
+      "name": "Role switching",
+      "pass": true,
+      "detail": "Both workspaces opened without sign-in, and the executor was kept out of administration"
+    }
+  ],
+  "routes": [
+    {
+      "id": "/",
+      "name": "/",
+      "pass": true,
+      "detail": "Status 200, heading \"Every estate. Every obligation. Clearly managed.\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/app",
+      "name": "/app",
+      "pass": true,
+      "detail": "Status 200, heading \"Estate of Eleanor Whitmore\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/demo-user",
+      "name": "/demo-user",
+      "pass": true,
+      "detail": "Status 200, heading \"Estate of Eleanor Whitmore\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/demo-admin",
+      "name": "/demo-admin",
+      "pass": true,
+      "detail": "Status 200, heading \"Administration\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/cases",
+      "name": "/cases",
+      "pass": true,
+      "detail": "Status 200, heading \"Estates\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/cases/eleanor-whitmore",
+      "name": "/cases/eleanor-whitmore",
+      "pass": true,
+      "detail": "Status 200, heading \"Estate of Eleanor Whitmore\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/assets",
+      "name": "/assets",
+      "pass": true,
+      "detail": "Status 200, heading \"Financial inventory\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/beneficiaries",
+      "name": "/beneficiaries",
+      "pass": true,
+      "detail": "Status 200, heading \"Beneficiaries\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/distributions",
+      "name": "/distributions",
+      "pass": true,
+      "detail": "Status 200, heading \"Distributions\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/documents",
+      "name": "/documents",
+      "pass": true,
+      "detail": "Status 200, heading \"Documents\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/timeline",
+      "name": "/timeline",
+      "pass": true,
+      "detail": "Status 200, heading \"Timeline\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/communications",
+      "name": "/communications",
+      "pass": true,
+      "detail": "Status 200, heading \"Communications\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/assistant",
+      "name": "/assistant",
+      "pass": true,
+      "detail": "Status 200, heading \"Avery\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/admin?as=admin",
+      "name": "/admin?as=admin",
+      "pass": true,
+      "detail": "Status 200, heading \"Administration\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/features",
+      "name": "/features",
+      "pass": true,
+      "detail": "Status 200, heading \"Feature claims\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/prompt",
+      "name": "/prompt",
+      "pass": true,
+      "detail": "Status 200, heading \"Master Prompt\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/docs",
+      "name": "/docs",
+      "pass": true,
+      "detail": "Status 200, heading \"Documentation\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/documentation",
+      "name": "/documentation",
+      "pass": true,
+      "detail": "Status 200, heading \"Documentation\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/presentation",
+      "name": "/presentation",
+      "pass": true,
+      "detail": "Status 200, heading \"Product presentation\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/pitchdeck",
+      "name": "/pitchdeck",
+      "pass": true,
+      "detail": "Status 200, heading \"Pitch deck\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/architecture",
+      "name": "/architecture",
+      "pass": true,
+      "detail": "Status 200, heading \"Architecture\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/data",
+      "name": "/data",
+      "pass": true,
+      "detail": "Status 200, heading \"Data governance\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/security",
+      "name": "/security",
+      "pass": true,
+      "detail": "Status 200, heading \"Security and responsible AI\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/audit",
+      "name": "/audit",
+      "pass": true,
+      "detail": "Status 200, heading \"Audit history\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/judges",
+      "name": "/judges",
+      "pass": true,
+      "detail": "Status 200, heading \"Judge Hub\", no console errors, no overflow at 390px"
+    },
+    {
+      "id": "/project",
+      "name": "/project",
+      "pass": true,
+      "detail": "Status 200, heading \"Project evidence\", no console errors, no overflow at 390px"
+    }
+  ],
+  "checks": [
+    {
+      "id": "walk",
+      "name": "Guided walkthrough",
+      "pass": true,
+      "detail": "All seven steps opened and finished at the Judge Hub"
+    },
+    {
+      "id": "approve",
+      "name": "Approval workflow and invalidation",
+      "pass": true,
+      "detail": "The executor could not approve, the attorney could, and a later edit invalidated the approval"
+    },
+    {
+      "id": "avery",
+      "name": "Avery answers with citations and context",
+      "pass": true,
+      "detail": "Answers matched the records, a follow-up used context, and a cross-estate question was refused"
+    },
+    {
+      "id": "data",
+      "name": "Data export and confirmed reset",
+      "pass": true,
+      "detail": "JSON export contained five estates, and reset asked for confirmation"
+    },
+    {
+      "id": "pdf",
+      "name": "PDF text extraction",
+      "pass": true,
+      "detail": "A generated text PDF was read in the browser, and its fields were extracted"
+    },
+    {
+      "id": "keys",
+      "name": "Search shortcut and slide keys",
+      "pass": true,
+      "detail": "Ctrl+K opened search, Enter opened a record, and arrow keys changed slides"
+    },
+    {
+      "id": "draw",
+      "name": "Random claim draw",
+      "pass": true,
+      "detail": "Drew three distinct claims: 02, 07, 09"
+    },
+    {
+      "id": "prompt",
+      "name": "Master Prompt published verbatim",
+      "pass": true,
+      "detail": "Download is identical to MASTER_PROMPT.md (24985 characters)"
+    },
+    {
+      "id": "private",
+      "name": "Beneficiary restriction",
+      "pass": true,
+      "detail": "Olivia saw only her own share, and nine work areas were closed"
+    },
+    {
+      "id": "links",
+      "name": "Internal links",
+      "pass": true,
+      "detail": "30 distinct internal paths opened"
+    }
+  ]
+}
