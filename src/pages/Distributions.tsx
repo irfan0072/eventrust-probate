@@ -6,7 +6,8 @@ import type { ScenarioAdjustments } from '@/domain/types';
 import { approvalBlockers, computeTotals, emptyAdjustments, estateSlice, liquidityWarnings, simulate } from '@/domain/finance';
 import { approvalSnapshot, snapshotDigest } from '@/domain/approval';
 import { download, fmtTime, parseMoney, parsePercent, pct, slug, toCsv, usd } from '@/domain/util';
-import { Badge, Button, Confirm, cx, Empty, Gate, Input, Notice, PageHeader, Panel, TableWrap, Tabs } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Confirm, cx, Empty, Input, Notice, PageHeader, Panel, TableWrap, Tabs } from '@/components/ui';
 import { Allocation, SERIES, Waterfall } from '@/components/charts';
 
 export function Review({ estateId }: { estateId: string }) {

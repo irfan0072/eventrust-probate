@@ -6,7 +6,8 @@ import { STAGES, type Estate, type Stage } from '@/domain/types';
 import { totalsFor } from '@/domain/finance';
 import { alerts, readiness } from '@/domain/readiness';
 import { dayOffset, fmtDate, usd } from '@/domain/util';
-import { Badge, Button, Dialog, Empty, Gate, IconButton, Input, Meter, PageHeader, Select, TableWrap, Textarea } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Dialog, Empty, IconButton, Input, Meter, PageHeader, Select, TableWrap, Textarea } from '@/components/ui';
 
 export function EstateForm({ estate, open, onClose, onSaved }: { estate?: Estate; open: boolean; onClose(): void; onSaved?(id: string): void }) {
   const save = useStore((x) => x.saveEstate), blank = { decedent: '', dateOfDeath: dayOffset(-30), jurisdiction: '', court: '', executor: '', attorney: 'Sarah Mitchell', stage: 'Intake' as Stage, notes: '' };

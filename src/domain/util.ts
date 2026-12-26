@@ -25,6 +25,8 @@ export const parsePercent = (s: string): number | null => {
 const pad = (n: number) => String(n).padStart(2, '0');
 export const isoDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 let clock = () => new Date();
+/** Makes due dates follow one organization's calendar for the whole page. */
+export const setZoneClock = (zone: string) => { clock = () => zonedNow(zone); };
 /** Runs synchronous date logic at a fixed moment, for example "now" in an organization's time zone. */
 export const withClock = <T>(at: Date, fn: () => T): T => { const old = clock; clock = () => new Date(at); try { return fn(); } finally { clock = old; } };
 /** A Date whose local calendar fields match the wall clock in `zone`. Use it only for calendar-day comparisons. */

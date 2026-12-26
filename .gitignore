@@ -17,3 +17,7 @@ ui-debug.log
 functions/.env*
 !functions/.env.example
 !functions/.env.demo-evertrust
+!.env.emulator
+dist-emulator
+firebase.emulator.json
+functions/lib-*

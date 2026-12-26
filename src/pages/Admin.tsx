@@ -11,7 +11,8 @@ import { SPECIALISTS } from '@/ai/agents';
 import { providerStatus } from '@/ai/provider';
 import { repository } from '@/data/repository';
 import { download, fmtTime, usd } from '@/domain/util';
-import { Badge, Button, Confirm, cx, Empty, Gate, Notice, PageHeader, Panel, TableWrap, Tabs } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Confirm, cx, Empty, Notice, PageHeader, Panel, TableWrap, Tabs } from '@/components/ui';
 import { EventList } from './Audit';
 import { Knowledge, Memory } from './Assistant';
 
@@ -24,7 +25,7 @@ export default function Admin() {
   useEffect(() => { if (tab === 'privacy') providerStatus().then((x) => setLive(x.available)); }, [tab]);
   const al = alerts(s), deadline = al.filter((a) => a.id.startsWith('due-') || a.id.startsWith('late-')), active = s.estates.filter((e) => e.stage !== 'Completed'), yn = (b: boolean) => (b ? 'on' : 'off');
   const setDaysNow = (v: string) => { setDays(v); const n = Number(v); if (/^\d{1,2}$/.test(v) && n >= 1 && n <= 90 && n !== st.reminderDays) updateSettings({ reminderDays: n }, 'Reminder threshold', `${st.reminderDays} days`, `${n} days`); };
-  const policy = (k: keyof Settings['policy'], label: string, detail: string) => <Toggle key={k} on={st.policy[k]} label={label} detail={detail} onChange={(v) => updateSettings({ policy: { ...st.policy, [k]: v } }, label, yn(!v), yn(v))} />;
+  const policy = (k: Exclude<keyof Settings['policy'], 'version'>, label: string, detail: string) => <Toggle key={k} on={st.policy[k]} label={label} detail={detail} onChange={(v) => updateSettings({ policy: { ...st.policy, [k]: v } }, label, yn(!v), yn(v))} />;
   const json = () => { download('evertrust-export.json', JSON.stringify(s, null, 2), 'application/json'); logExport('Full demo data (JSON)'); };
   return <Gate need="admin.view"><PageHeader title="Administration" sub={`${st.organization}. Settings take effect at once and are recorded in the audit history.`} actions={<><Button icon={Download} need="data.export" onClick={json}>Export all data</Button><Button variant="danger" icon={RotateCcw} need="data.reset" onClick={() => setAsk(true)}>Reset demo data</Button></>} />
     <Tabs label="Administration" value={tab} onChange={(v) => setP({ tab: v })} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'automation', label: 'Automation' }, { id: 'agents', label: 'Agents' }, { id: 'policies', label: 'Approval policies' }, { id: 'team', label: 'Team and roles' }, { id: 'knowledge', label: 'Knowledge' }, { id: 'memory', label: 'Memory' }, { id: 'privacy', label: 'Privacy and retention' }, { id: 'audit', label: 'Audit' }]} />

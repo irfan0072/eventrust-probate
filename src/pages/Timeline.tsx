@@ -7,7 +7,8 @@ import { estateSlice } from '@/domain/finance';
 import { RULES } from '@/domain/automation';
 import { can } from '@/domain/permissions';
 import { dayOffset, daysUntil, dueLabel, fmtDate, fmtTime, uid } from '@/domain/util';
-import { Badge, Button, Check, cx, Dialog, Empty, Gate, IconButton, Input, PageHeader, Panel, Select, severityTone, TableWrap, Tabs, Textarea } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Check, cx, Dialog, Empty, IconButton, Input, PageHeader, Panel, Select, severityTone, TableWrap, Tabs, Textarea } from '@/components/ui';
 
 export function Tasks({ estateId }: { estateId: string }) {
   const s = useApp(), { toggleTask, saveTask } = useStore(), [p, setP] = useSearchParams(), [view, setView] = useState('all'), [own, setOwn] = useState('All owners'), [f, setF] = useState<Task | null>(null), e = estateSlice(s, estateId), tab = p.get('tab') === 'filings' ? 'filings' : p.get('tab') === 'automation' ? 'automation' : 'tasks', focus = p.get('task'), ro = !can(s.role, 'task.edit');

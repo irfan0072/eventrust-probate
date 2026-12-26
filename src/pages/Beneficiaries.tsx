@@ -6,7 +6,8 @@ import type { Beneficiary } from '@/domain/types';
 import { computeTotals, estateSlice } from '@/domain/finance';
 import { parsePercent, pct, uid, usd } from '@/domain/util';
 import { can } from '@/domain/permissions';
-import { Badge, Button, Check, Confirm, Dialog, Empty, Gate, Input, LinkButton, Notice, PageHeader, Panel, Select, TableWrap } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Check, Confirm, Dialog, Empty, Input, LinkButton, Notice, PageHeader, Panel, Select, TableWrap } from '@/components/ui';
 import { Allocation } from '@/components/charts';
 
 export function People({ estateId }: { estateId: string }) {

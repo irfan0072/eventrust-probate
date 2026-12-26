@@ -10,7 +10,11 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
-    "e2e": "node e2e/verify.mjs"
+    "e2e": "node e2e/verify.mjs",
+    "build:api": "node functions/build.mjs",
+    "emulators": "node scripts/emulators.mjs",
+    "test:emulator": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 vitest run functions",
+    "e2e:private": "node e2e/private.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

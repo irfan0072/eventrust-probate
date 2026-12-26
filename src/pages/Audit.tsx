@@ -4,7 +4,8 @@ import { useApp, useStore } from '@/store/store';
 import { repository } from '@/data/repository';
 import { ROLES } from '@/domain/permissions';
 import { download, fmtTime, toCsv } from '@/domain/util';
-import { Badge, Button, Empty, Gate, Input, Notice, PageHeader, Panel, Select } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Empty, Input, Notice, PageHeader, Panel, Select } from '@/components/ui';
 
 export function EventList({ estateId }: { estateId?: string }) {
   const s = useApp(), logExport = useStore((x) => x.logExport), [q, setQ] = useState(''), [type, setType] = useState('All records'), [role, setRole] = useState('All roles'), [out, setOut] = useState('All outcomes'), [est, setEst] = useState(estateId ?? 'all'), [n, setN] = useState(40);

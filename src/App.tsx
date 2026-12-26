@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { AppLayout, Toasts } from './components/Layout';
 import { useStore } from './store/store';
 import type { Role } from './domain/types';
+import { DemoPermissions } from './components/Gate';
 import { Button, Empty, LinkButton } from './components/ui';
 import Landing from './pages/Landing';
 import Dashboard from './pages/Dashboard';
@@ -43,4 +44,4 @@ function Pages() {
     </Route>
   </Routes></Suspense></Boundary>;
 }
-export default function App() { return <BrowserRouter><Pages /></BrowserRouter>; }
+export default function App() { return <BrowserRouter><DemoPermissions><Pages /></DemoPermissions></BrowserRouter>; }

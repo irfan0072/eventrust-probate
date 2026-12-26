@@ -7,7 +7,8 @@ import { beneficiaryUpdate } from '@/ai/drafts';
 import { checkMessage } from '@/ai/agents';
 import { estateSlice } from '@/domain/finance';
 import { download, fmtTime, slug, uid } from '@/domain/util';
-import { Badge, Button, Confirm, cx, Empty, Gate, Input, Notice, PageHeader, Panel, Select, Textarea } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Confirm, cx, Empty, Input, Notice, PageHeader, Panel, Select, Textarea } from '@/components/ui';
 
 export function Messages({ estateId }: { estateId: string }) {
   const s = useApp(), { saveMessage, submitMessage, approveMessage, returnMessage, deleteMessage, logExport, toast } = useStore(), [p, setP] = useSearchParams(), e = estateSlice(s, estateId), [m, setM] = useState<Message | null>(null), [filter, setFilter] = useState('All messages'), [del, setDel] = useState(false), msg = p.get('message'), compose = p.get('compose');

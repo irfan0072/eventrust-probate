@@ -1,9 +1,7 @@
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
-import { AlertTriangle, CheckCircle2, CircleAlert, Info, Lock, X, type LucideIcon } from 'lucide-react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { AlertTriangle, CheckCircle2, CircleAlert, Info, X, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Action } from '@/domain/permissions';
-import { can, ROLES } from '@/domain/permissions';
-import { useStore } from '@/store/store';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -14,10 +12,12 @@ const V: Record<Variant, string> = {
 };
 const btn = (v: Variant, small?: boolean) => cx('inline-flex items-center justify-center gap-1.5 rounded-[7px] border font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-center', small ? 'px-2.5 py-1 text-[13px] min-h-8' : 'px-3.5 py-2 text-sm min-h-[38px]', V[v]);
 
+/** Says why an action is not allowed, or null. The demo supplies its role switcher here. Private screens never load the demo store. */
+export const PermissionContext = createContext<(need: Action) => string | null>(() => null);
 /** `need` ties a control to the central permission map: without it the control is disabled and says why. */
 export function Button({ variant = 'secondary', small, icon: Icon, need, className, children, disabled, title, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; small?: boolean; icon?: LucideIcon; need?: Action }) {
-  const role = useStore((x) => x.s.role), blocked = need ? !can(role, need) : false;
-  return <button type="button" {...p} disabled={disabled || blocked} title={blocked ? `Not available to the ${ROLES[role].label} role` : title} className={cx(btn(variant, small), className)}>{Icon && <Icon size={small ? 14 : 16} aria-hidden />}{children}</button>;
+  const check = useContext(PermissionContext), blocked = need ? check(need) : null;
+  return <button type="button" {...p} disabled={disabled || !!blocked} title={blocked ?? title} className={cx(btn(variant, small), className)}>{Icon && <Icon size={small ? 14 : 16} aria-hidden />}{children}</button>;
 }
 export function LinkButton({ to, variant = 'secondary', small, icon: Icon, children, className, onClick }: { to: string; variant?: Variant; small?: boolean; icon?: LucideIcon; children: ReactNode; className?: string; onClick?: () => void }) {
   return <Link to={to} onClick={onClick} className={cx(btn(variant, small), className)}>{Icon && <Icon size={small ? 14 : 16} aria-hidden />}{children}</Link>;
@@ -73,11 +73,10 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
   </div>;
 }
 export const Meter = ({ value, label }: { value: number; label: string }) => <div role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100} className="h-1.5 w-full overflow-hidden rounded-full bg-[#dfe8e3]"><div className="h-full rounded-full bg-emerald transition-[width] duration-300" style={{ width: `${Math.max(0, Math.min(100, value))}%` }} /></div>;
-export const TableWrap = ({ children }: { children: ReactNode }) => <div className="relative overflow-x-auto"><table className="w-full border-collapse">{children}</table></div>;
-export function Gate({ need, children }: { need: Action; children: ReactNode }) {
-  const role = useStore((x) => x.s.role), setRole = useStore((x) => x.setRole);
-  if (can(role, need)) return <>{children}</>;
-  const to = need === 'admin.view' ? 'admin' : 'executor';
-  return <div className="panel mx-auto mt-10 max-w-xl"><Empty title={`Not available to the ${ROLES[role].label} role`} action={<><Button variant="primary" onClick={() => setRole(to)}>Switch to {ROLES[to].label}</Button><LinkButton to="/app">Go to dashboard</LinkButton></>}><Lock size={15} className="mr-1 inline" aria-hidden />{role === 'beneficiary' ? 'Beneficiaries see only their own information on the dashboard.' : 'This area needs a different demonstration role.'} Demo roles are for evaluation and are not production sign-in.</Empty></div>;
+/** On a phone each row becomes a card. Cells take their label from the column heading. */
+export function TableWrap({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLTableElement>(null);
+  useLayoutEffect(() => { const t = ref.current; if (!t) return; const heads = [...t.querySelectorAll('thead th')].map((h) => h.textContent?.trim() ?? ''); t.querySelectorAll('tbody tr, tfoot tr').forEach((r) => { let c = 0; [...r.children].forEach((d) => { const span = (d as HTMLTableCellElement).colSpan; if (span === 1 && heads[c]) d.setAttribute('data-label', heads[c]); c += span; }); }); });
+  return <div className="relative overflow-x-auto"><table ref={ref} className="stack w-full border-collapse">{children}</table></div>;
 }
 export const SyntheticTag = () => <Badge tone="gold">Synthetic data</Badge>;

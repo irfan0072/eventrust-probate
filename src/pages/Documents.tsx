@@ -10,7 +10,8 @@ import { MAX_TEXT_CHARS, readFileText } from '@/ai/pdf';
 import { search } from '@/ai/retrieval';
 import { generateDraft, REVIEW_NOTICE, TEMPLATES, type Template } from '@/ai/drafts';
 import { SAMPLES } from '@/data/seed';
-import { Badge, Button, Confirm, cx, Dialog, Empty, Gate, Input, Notice, PageHeader, Panel, Select, SyntheticTag, Tabs, Textarea } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Confirm, cx, Dialog, Empty, Input, Notice, PageHeader, Panel, Select, SyntheticTag, Tabs, Textarea } from '@/components/ui';
 
 const CATS = ['Will', 'Death certificate', 'Appraisal', 'Bank statement', 'Investment statement', 'Creditor notice', 'Executor appointment', 'Inventory', 'Closing statement', 'Correspondence'];
 function AddDocument({ estateId, open, onClose, onAdded, replace }: { estateId: string; open: boolean; onClose(): void; onAdded(id: string): void; replace?: Doc }) {

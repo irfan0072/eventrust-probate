@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-26T11:34:05.732Z",
+  "environment": "Firebase emulators on this computer",
+  "passed": 23,
+  "total": 23,
+  "results": [
+    {
+      "name": "Private pages are closed to a visitor who is not signed in",
+      "ok": true,
+      "ms": 615
+    },
+    {
+      "name": "Registration needs a verified email",
+      "ok": true,
+      "ms": 3151
+    },
+    {
+      "name": "Registration alone gives no access",
+      "ok": true,
+      "ms": 1309
+    },
+    {
+      "name": "Operator creates the first administrator, who must add a second step",
+      "ok": true,
+      "ms": 3791
+    },
+    {
+      "name": "Two invited people join with their own accounts",
+      "ok": true,
+      "ms": 9198
+    },
+    {
+      "name": "A used invitation and a wrong recipient are refused",
+      "ok": true,
+      "ms": 3357
+    },
+    {
+      "name": "Attorney creates an estate and the administrator assigns the executor",
+      "ok": true,
+      "ms": 3630
+    },
+    {
+      "name": "Executor records evidence, assets, an obligation and beneficiaries",
+      "ok": true,
+      "ms": 4598
+    },
+    {
+      "name": "Attorney reviews evidence and verifies records",
+      "ok": true,
+      "ms": 2890
+    },
+    {
+      "name": "Two people approve, and figures match on every screen",
+      "ok": true,
+      "ms": 4192
+    },
+    {
+      "name": "Beneficiary sees only their own statement and message",
+      "ok": true,
+      "ms": 8929
+    },
+    {
+      "name": "A later change ends the approval and withdraws the statement",
+      "ok": true,
+      "ms": 2339
+    },
+    {
+      "name": "Concurrent edits do not overwrite each other",
+      "ok": true,
+      "ms": 2163
+    },
+    {
+      "name": "An offline save keeps the form and saves nothing",
+      "ok": true,
+      "ms": 198
+    },
+    {
+      "name": "Scenarios leave records unchanged until applied",
+      "ok": true,
+      "ms": 1582
+    },
+    {
+      "name": "Avery answers from server records and shows its mode",
+      "ok": true,
+      "ms": 811
+    },
+    {
+      "name": "A second organization cannot reach the first",
+      "ok": true,
+      "ms": 9763
+    },
+    {
+      "name": "Removal ends an open session",
+      "ok": true,
+      "ms": 2284
+    },
+    {
+      "name": "Password reset works and ends old sessions",
+      "ok": true,
+      "ms": 3787
+    },
+    {
+      "name": "Sign-out clears the session and the page",
+      "ok": true,
+      "ms": 1562
+    },
+    {
+      "name": "Nothing private is kept in browser storage",
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "name": "Administrator screens load",
+      "ok": true,
+      "ms": 3880
+    },
+    {
+      "name": "No page errors and no sideways scrolling",
+      "ok": true,
+      "ms": 0
+    }
+  ]
+}

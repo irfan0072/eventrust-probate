@@ -8,7 +8,8 @@ import { providerStatus } from '@/ai/provider';
 import { search } from '@/ai/retrieval';
 import { fmtDate, fmtTime } from '@/domain/util';
 import { Avery, Citations, Trace } from '@/components/Avery';
-import { Badge, Button, Confirm, cx, Dialog, Empty, Gate, Input, Notice, PageHeader, Panel, Select, severityTone, Tabs, Textarea } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Confirm, cx, Dialog, Empty, Input, Notice, PageHeader, Panel, Select, severityTone, Tabs, Textarea } from '@/components/ui';
 
 function FindingCard({ f }: { f: Finding }) {
   const nav = useNavigate(), decide = useStore((x) => x.decideFinding);

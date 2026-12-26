@@ -7,7 +7,8 @@ import { computeTotals, estateSlice, findDuplicates, liquidityWarnings } from '@
 import { valuationConflicts } from '@/domain/readiness';
 import { download, parseMoney, slug, toCsv, uid, usd } from '@/domain/util';
 import { can } from '@/domain/permissions';
-import { Badge, Button, Check, Confirm, Dialog, Empty, Gate, Input, Notice, PageHeader, Panel, Select, TableWrap, Tabs, Textarea } from '@/components/ui';
+import { Gate } from '@/components/Gate';
+import { Badge, Button, Check, Confirm, Dialog, Empty, Input, Notice, PageHeader, Panel, Select, TableWrap, Tabs, Textarea } from '@/components/ui';
 import { Waterfall } from '@/components/charts';
 
 const money = (c: number) => (c / 100).toFixed(2).replace(/\.00$/, '');
