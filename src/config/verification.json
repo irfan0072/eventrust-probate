@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-26T11:55:49.754Z",
+  "ranAt": "2026-12-26T12:01:06.813Z",
   "target": "http://localhost:4173",
   "unit": {
     "passed": 114,
@@ -239,16 +239,16 @@
   ],
   "checks": [
     {
-      "id": "pdf",
-      "name": "PDF text extraction",
-      "pass": true,
-      "detail": "A generated text PDF was read in the browser, and its fields were extracted"
-    },
-    {
       "id": "avery",
       "name": "Avery answers with citations and context",
       "pass": true,
       "detail": "Answers matched the records, a follow-up used context, and a cross-estate question was refused"
+    },
+    {
+      "id": "pdf",
+      "name": "PDF text extraction",
+      "pass": true,
+      "detail": "A generated text PDF was read in the browser, and its fields were extracted"
     },
     {
       "id": "data",
@@ -263,16 +263,16 @@
       "detail": "The executor could not approve, the attorney could, and a later edit invalidated the approval"
     },
     {
-      "id": "keys",
-      "name": "Search shortcut and slide keys",
-      "pass": true,
-      "detail": "Ctrl+K opened search, Enter opened a record, and arrow keys changed slides"
-    },
-    {
       "id": "admin",
       "name": "Direct visit to /admin",
       "pass": true,
       "detail": "A first visit kept the executor out and opened the sample administrator view with one deliberate click"
+    },
+    {
+      "id": "keys",
+      "name": "Search shortcut and slide keys",
+      "pass": true,
+      "detail": "Ctrl+K opened search, Enter opened a record, and arrow keys changed slides"
     },
     {
       "id": "isolated",
@@ -287,22 +287,16 @@
       "detail": "All seven steps opened and finished at the Judge Hub"
     },
     {
+      "id": "draw",
+      "name": "Random claim draw",
+      "pass": true,
+      "detail": "Drew three distinct claims: 10, 11, 12"
+    },
+    {
       "id": "nav",
       "name": "Navigation follows the role",
       "pass": true,
       "detail": "Six main destinations, role-specific extras, and Finances stays selected on its three pages"
-    },
-    {
-      "id": "draw",
-      "name": "Random claim draw",
-      "pass": true,
-      "detail": "Drew three distinct claims: 02, 03, 04"
-    },
-    {
-      "id": "private",
-      "name": "Beneficiary restriction",
-      "pass": true,
-      "detail": "Olivia saw only her own share, and nine work areas were closed"
     },
     {
       "id": "prompt",
@@ -311,22 +305,28 @@
       "detail": "Download is identical to MASTER_PROMPT.md (24985 characters)"
     },
     {
+      "id": "private",
+      "name": "Beneficiary restriction",
+      "pass": true,
+      "detail": "Olivia saw only her own share, and nine work areas were closed"
+    },
+    {
       "id": "timed",
       "name": "Seven-step walkthrough under two minutes",
       "pass": true,
-      "detail": "Estimate 103 s: 2.5 s machine time, 160 words at 200 a minute, 13 actions at 4 s. No person was timed"
+      "detail": "Estimate 103 s: 3.1 s machine time, 160 words at 200 a minute, 13 actions at 4 s. No person was timed"
     },
     {
       "id": "three",
       "name": "Three random claims in one session, no reset",
       "pass": true,
-      "detail": "Claims 07, 01, 12 passed in this order in one session (5.1 s)"
+      "detail": "Claims 01, 03, 10 passed in this order in one session (6.0 s)"
     },
     {
       "id": "twelve",
       "name": "All twelve claims in one session, shuffled, no reset",
       "pass": true,
-      "detail": "Order: 03, 10, 08, 12, 05, 02, 06, 01, 11, 09, 04, 07"
+      "detail": "Order: 06, 09, 05, 08, 03, 02, 01, 04, 12, 07, 11, 10"
     },
     {
       "id": "links",
