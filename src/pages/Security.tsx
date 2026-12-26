@@ -10,8 +10,8 @@ type Status = (typeof STATUSES)[number];
 const TONE: Record<Status, Tone> = { Implemented: 'good', Demonstrated: 'info', 'Requires Infrastructure': 'gold', Planned: 'neutral' };
 const CONTROLS: [string, string, string, string, Status][] = [
   ['Role permissions', 'Limit what each role can view and change', 'One permission map, checked in the store on every write', 'Switch to Executor and open Administration', 'Demonstrated'],
-  ['Production sign-in', 'Prove who the user is', 'Not built. The demo is public', 'Not applicable', 'Requires Infrastructure'],
-  ['Server-side authorization', 'Stop a modified browser from bypassing checks', 'Not built. No protected backend exists', 'Not applicable', 'Requires Infrastructure'],
+  ['Production sign-in', 'Prove who the user is', 'Built and tested in local emulators. Not deployed. The demo stays public', 'npm run e2e:private', 'Requires Infrastructure'],
+  ['Server-side authorization', 'Stop a modified browser from bypassing checks', 'Built and tested in local emulators. Not deployed', 'npm run test:emulator', 'Requires Infrastructure'],
   ['Case-isolated retrieval', 'Keep one estate out of another estate\'s answers', 'The estate filter runs before passages are ranked', 'Ask about Margaret Chen while in Eleanor\'s estate', 'Implemented'],
   ['Human approval', 'Keep decisions with people', 'Messages and distributions need a review step. Changed figures return approvals to draft', 'Edit an asset after requesting review', 'Implemented'],
   ['Allocation privacy', 'Stop a message from disclosing another person\'s share', 'A disclosure check blocks approval of flagged text', 'Add another beneficiary\'s amount to a message', 'Implemented'],
@@ -24,7 +24,7 @@ const CONTROLS: [string, string, string, string, Status][] = [
   ['Consent for external processing', 'Keep data local unless a person agrees', 'Local-only is the default. External replies need consent and a configured provider', 'Read the panel above', 'Implemented'],
   ['Model reply validation', 'Reject unsupported statements', 'Replies must cite known sources. Figures must exist in the supplied facts', 'Needs a configured provider', 'Requires Infrastructure'],
   ['Audit history', 'Show who changed what', 'Before and after values, with no edit or delete in the interface', 'Change a record and open Audit history', 'Demonstrated'],
-  ['Tamper-proof audit log', 'Preserve evidence against the device owner', 'Not built. Browser storage can be edited', 'Not applicable', 'Requires Infrastructure'],
+  ['Tamper-proof audit log', 'Preserve evidence against the device owner', 'Private log is append-only in the tested service, not deployed. Demo browser storage can be edited', 'Not applicable', 'Requires Infrastructure'],
   ['Encryption at rest', 'Protect stored records', 'Not built. localStorage is not encrypted', 'Not applicable', 'Requires Infrastructure'],
   ['Automatic retention', 'Delete records after a set period', 'The preference is stored. Deletion is not automatic', 'Not applicable', 'Planned'],
   ['Independent security test', 'Find weaknesses before real use', 'Not carried out', 'Not applicable', 'Planned'],
@@ -48,7 +48,7 @@ export default function Security() {
         <Panel title="Data processing status"><dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">{facts.map(([k, v]) => <div key={k}><dt className="text-[13px] text-muted">{k}</dt><dd className="font-medium" aria-live="polite">{v}</dd></div>)}</dl>
           <p className="mt-4 max-w-[72ch] text-muted">If external processing is on, the server function receives only the question, the calculated facts and the cited passages. It does not receive the full estate.</p></Panel>
         <Panel title="Controls matrix" pad={false} aside={<Select hideLabel label="Filter by status" value={f} onChange={(e) => setF(e.target.value)} options={['All statuses', ...STATUSES]} />}>
-          <TableWrap><thead><tr>{['Control', 'Purpose', 'Implementation', 'How to check', 'Status'].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead><tbody>{rows.map(([a, b, c, d, st]) => <tr key={a}><td className="td min-w-40 align-top font-medium">{a}</td><td className="td min-w-48 align-top">{b}</td><td className="td min-w-60 align-top">{c}</td><td className="td min-w-48 align-top text-muted">{d}</td><td className="td align-top"><Badge tone={TONE[st]}>{st}</Badge></td></tr>)}</tbody></TableWrap>
+          <TableWrap><thead><tr>{['Control', 'Purpose', 'Implementation', 'How to check', 'Status'].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead><tbody>{rows.map(([a, b, c, d, st]) => <tr key={a}><td className="td align-top font-medium">{a}</td><td className="td align-top">{b}</td><td className="td align-top">{c}</td><td className="td align-top text-muted [overflow-wrap:anywhere]">{d}</td><td className="td align-top"><Badge tone={TONE[st]}>{st}</Badge></td></tr>)}</tbody></TableWrap>
           <p className="px-4 py-3 text-muted">Implemented: works in this build. Demonstrated: works, but a person who controls the browser can bypass it. Requires Infrastructure: needs a server or provider. Planned: not started.</p>
         </Panel>
         <div className="grid gap-5 lg:grid-cols-2">

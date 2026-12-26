@@ -21,7 +21,7 @@ export default function Workspace() {
   const { id = '' } = useParams(), s = useApp(), setEstate = useStore((x) => x.setEstate), [p, setP] = useSearchParams(), view = p.get('view') ?? 'overview', [form, setForm] = useState(false);
   useEffect(() => { setEstate(id); }, [id, setEstate]);
   const e = estateSlice(s, id);
-  if (!e.estate) return <Panel><Empty title="Estate not found" action={<LinkButton variant="primary" to="/cases">Open estates</LinkButton>}>It may have been removed when demo data was reset.</Empty></Panel>;
+  if (!e.estate) return <Panel><Empty page title="Estate not found" action={<LinkButton variant="primary" to="/cases">Open estates</LinkButton>}>It may have been removed when sample data was reset.</Empty></Panel>;
   const est = e.estate, MAIN = [{ id: 'overview', label: 'Overview' }, { id: 'twin', label: 'Estate map' }, { id: 'activity', label: 'Activity' }];
   // Older links open one work area inside this page. Its tab appears only then, because the main menu has the same areas.
   const LINKED: Record<string, string> = { people: 'Beneficiaries', finance: 'Assets', documents: 'Documents', timeline: 'Tasks', communications: 'Messages', distributions: 'Distributions' };

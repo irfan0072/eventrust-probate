@@ -58,21 +58,23 @@ const SECTIONS: { id: string; title: string; terms: string; body: ReactNode }[] 
     <P>The main controls are the central permission check, input validation, file size limits, CSV formula protection, case-isolated retrieval, disclosure checks on messages, and treating document text as untrusted evidence.</P>
     <P>These checks run in the browser, so they demonstrate the design but do not protect real data. <L to="/security">Security and responsible AI</L> lists each control with its status.</P></> },
   { id: 'limitations', title: 'Limitations', terms: 'known limits not production legal advice scanned pdf', body: <>
-    <UL items={['There is no production sign-in, server database or encryption of stored records.', 'Data stays in one browser. It does not sync, and clearing site data removes it.', 'Scanned PDFs are not read. Paste the text instead.', 'Extraction uses patterns, so unusual names or formats can be missed. A person must confirm each field.', 'Dates and filing milestones are entered by people. EverTrust does not work out legal deadlines.', 'No message, filing or payment leaves the application.']} />
+    <UL items={['This public demo has no sign-in, and its records are not encrypted. Do not enter client information.', 'A private workspace with sign-in and server-side checks is built and passes tests in local emulators. It is not deployed and is not ready for client data.', 'Data stays in one browser. It does not sync, and clearing site data removes it.', 'Scanned PDFs are not read. Paste the text instead.', 'Extraction uses patterns, so unusual names or formats can be missed. A person must confirm each field.', 'Dates and filing milestones are entered by people. EverTrust does not work out legal deadlines.', 'No message, filing or payment leaves the application.']} />
     <P>{DISCLAIMER}</P></> },
   { id: 'setup', title: 'Setup', terms: 'install npm development environment node', body: <>
     <P>You need Node.js 20 or later.</P>
     <Code>{`npm install
 npm run dev`}</Code>
-    <P>No environment variable is required. To allow live model replies, set <code>ANTHROPIC_API_KEY</code> as a server secret on a host that runs <code>api/avery.ts</code>. Never give it a <code>VITE_</code> prefix, because that would place it in the public bundle.</P>
+    <P>No environment variable is required. To allow live model replies, set <code>AVERY_DEMO_ENABLED=true</code> and <code>ANTHROPIC_API_KEY</code> as server settings on a host that runs <code>api/avery.ts</code>. Never give it a <code>VITE_</code> prefix, because that would place it in the public bundle.</P>
     <P>Live replies also need an administrator to turn off local-only mode and record consent. If the provider is missing or fails, Local Rules answers.</P></> },
   { id: 'deployment', title: 'Deployment', terms: 'vercel netlify firebase hosting rewrites build', body: <>
     <Code>{`npm run build   # type check, then build to dist/`}</Code>
-    <P>The repository includes configuration for Vercel, Netlify and Firebase Hosting. Each one sends unknown paths to <code>index.html</code>, so direct links and refresh work. The optional model function runs on Vercel. The other two serve the static application in Local Rules mode.</P></> },
+    <P>The repository includes configuration for Vercel, Netlify and Firebase Hosting. For Firebase, <code>firebase.demo.json</code> publishes only the public demo. Each host sends unknown paths to <code>index.html</code>, so direct links and refresh work. The optional model function runs on Vercel. The other two serve the static application in Local Rules mode.</P></> },
   { id: 'testing', title: 'Testing', terms: 'vitest unit tests e2e browser verification typecheck', body: <>
     <Code>{`npm run typecheck
 npm test
-npm run e2e     # needs the built site and Chrome`}</Code>
+npm run e2e            # needs the built site and Chrome
+npm run emulators      # private workspace, local only
+npm run e2e:private    # in a second terminal`}</Code>
     <P>Unit tests cover the calculations, rounding, approval gate, scenario isolation, automation, case isolation and extraction. The browser script checks the routes and the numbered claims. Actual results are on the <L to="/project">Project evidence</L> page.</P></> },
 ];
 

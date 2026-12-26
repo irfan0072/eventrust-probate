@@ -22,7 +22,8 @@ async function session(fn, opts = {}) {
   try { return await fn({ page, go, errors }); } finally { await ctx.close(); }
 }
 const results = { claims: [], routes: [], checks: [] };
-const run = (group, id, name, fn, opts) => async () => { try { const detail = await session(fn, opts); results[group].push({ id, name, pass: true, detail: detail ?? 'As expected' }); } catch (e) { results[group].push({ id, name, pass: false, detail: String(e.message).split('\n')[0].slice(0, 220) }); } };
+const claimSteps = {}; // the same steps, reused for runs that share one browser session
+const run = (group, id, name, fn, opts) => { if (group === 'claims') claimSteps[id] = fn; return async () => { try { const detail = await session(fn, opts); results[group].push({ id, name, pass: true, detail: detail ?? 'As expected' }); } catch (e) { results[group].push({ id, name, pass: false, detail: String(e.message).split('\n')[0].slice(0, 220) }); } }; };
 const totals = (page) => page.getByTestId('totals').innerText(), btn = (page, name) => page.getByRole('button', { name, exact: true }).first();
 const text = async (loc) => (await loc.innerText()).replace(/\s+/g, ' ');
 const dl = async (page, click) => { const [d] = await Promise.all([page.waitForEvent('download'), click()]); return { name: d.suggestedFilename(), body: readFileSync(await d.path(), 'utf8') }; };
@@ -38,7 +39,7 @@ const jobs = [
   }),
   run('claims', '02', 'Recalculation', async ({ page, go }) => {
     await go(`/assets?as=executor&estate=${E}&record=ew-vehicle`); assert.match(await totals(page), /\$1,100,000/); await page.getByRole('dialog').getByLabel('Value (USD)').fill('45000'); await btn(page, 'Save record').click(); await page.getByRole('dialog').waitFor({ state: 'hidden' }); assert.match(await totals(page), /\$1,110,000/);
-    await go('/distributions'); const t = await text(page.locator('main')); for (const x of ['$444,000', '$388,500', '$277,500']) assert.ok(t.includes(x), x); return 'Distributable moved from $1,100,000 to $1,110,000; allocations became $444,000, $388,500 and $277,500';
+    await go('/distributions'); const t = await text(page.locator('main')); for (const x of ['$444,000', '$388,500', '$277,500']) assert.ok(t.includes(x), x); await go(`/assets?estate=${E}&record=ew-vehicle`); await page.getByRole('dialog').getByLabel('Value (USD)').fill('35000'); await btn(page, 'Save record').click(); await page.getByRole('dialog').waitFor({ state: 'hidden' }); assert.match(await totals(page), /\$1,100,000/); return 'Distributable moved from $1,100,000 to $1,110,000; allocations became $444,000, $388,500 and $277,500; restoring the value restored $1,100,000';
   }),
   run('claims', '03', 'Invalid shares', async ({ page, go }) => {
     const share = async (v) => { await go('/beneficiaries?as=executor&estate=robert-alvarez&record=ra-tomas'); await page.getByLabel('Share (%)').fill(v); await btn(page, 'Save beneficiary').click(); await page.getByRole('dialog').waitFor({ state: 'hidden' }); await go('/distributions?estate=robert-alvarez'); };
@@ -90,7 +91,7 @@ const jobs = [
     await go('/app?as=beneficiary'); const t = await text(page.locator('main')); assert.ok(t.includes('$385,000') && !/Noah|\$440,000|\$275,000/.test(t)); for (const p of ['/assets', '/cases', '/distributions', '/audit', '/documents', '/communications', '/assistant', '/admin', `/cases/${E}`]) { await page.goto(base + p); await page.getByText('Not available to the Beneficiary role').first().waitFor(); } return 'Olivia saw only her own share, and nine work areas were closed';
   }),
   run('checks', 'data', 'Data export and confirmed reset', async ({ page, go }) => {
-    await go('/admin?as=admin&tab=privacy'); const f = await dl(page, () => btn(page, 'Export all data').click()); assert.equal(JSON.parse(f.body).estates.length, 5); await btn(page, 'Reset demo data').click(); await page.getByRole('dialog').getByRole('button', { name: 'Delete and reset' }).click(); await page.getByText('Demo data reset').first().waitFor(); return 'JSON export contained five estates, and reset asked for confirmation';
+    await go('/admin?as=admin&tab=privacy'); const f = await dl(page, () => btn(page, 'Export all data').click()); assert.equal(JSON.parse(f.body).estates.length, 5); await btn(page, 'Reset sample data').click(); await page.getByRole('dialog').getByRole('button', { name: 'Delete and reset' }).click(); await page.getByText('Demo data reset').first().waitFor(); return 'JSON export contained five estates, and reset asked for confirmation';
   }),
   run('checks', 'keys', 'Search shortcut and slide keys', async ({ page, go }) => {
     await go('/app?as=executor'); await page.keyboard.press('Control+k'); await page.getByLabel('Search estates, records and pages').fill('Lakeside'); await page.keyboard.press('Enter'); await page.waitForURL(/documents|timeline|assets/); await go('/pitchdeck'); const a = await text(page.locator('main')); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300); assert.notEqual(await text(page.locator('main')), a); return 'Ctrl+K opened search, Enter opened a record, and arrow keys changed slides';
@@ -105,6 +106,19 @@ const jobs = [
   }),
   run('checks', 'isolated', 'Private workspace is closed on this site', async ({ page, errors }) => {
     for (const p of ['/workspace', '/login', '/register', '/workspace/any/estates/x']) { await page.goto(base + p); await page.getByRole('heading', { name: 'Private workspace is not available here' }).waitFor(); assert.ok(!/Whitmore|Password/.test(await page.locator('body').innerText())); } assert.deepEqual(errors, []); return 'Private addresses show one closed message, no form and no sample records';
+  }),
+  run('checks', 'three', 'Three random claims in one session, no reset', async (s) => {
+    const n = Object.keys(claimSteps).sort(() => Math.random() - 0.5).slice(0, 3), t = Date.now(); for (const x of n) try { await claimSteps[x](s); } catch (e) { throw new Error(`Claim ${x} after ${n.join(', ')}: ${e.message}`); } assert.deepEqual(s.errors, []); return `Claims ${n.join(', ')} passed in this order in one session (${((Date.now() - t) / 1000).toFixed(1)} s)`;
+  }),
+  run('checks', 'twelve', 'All twelve claims in one session, shuffled, no reset', async (s) => {
+    const n = Object.keys(claimSteps).sort(() => Math.random() - 0.5); for (const x of n) try { await claimSteps[x](s); } catch (e) { throw new Error(`Claim ${x} in order ${n.join(' ')}: ${e.message}`); } assert.deepEqual(s.errors, []); return `Order: ${n.join(', ')}`;
+  }),
+  run('checks', 'timed', 'Seven-step walkthrough under two minutes', async ({ page, go, errors }) => {
+    // Machine time plus a reading allowance: 200 words a minute for every instruction, and 4 seconds to find each control. No person was timed.
+    const t = Date.now(); let words = 0, clicks = 1; await go('/judges'); await btn(page, 'Start walkthrough').click(); const w = page.getByRole('region', { name: 'Guided walkthrough' });
+    const act = { 2: async () => { await btn(page, 'Run estate review').click(); await page.getByTestId('findings').getByText('Conflicting valuations').first().waitFor(); }, 3: async () => { await btn(page, 'Compare').click(); const d = page.getByRole('dialog'); await d.getByText('Property appraisal: 18 Alder Lane').first().waitFor(); await d.getByText('Inventory draft').first().waitFor(); await d.getByRole('button', { name: 'Close' }).click(); await d.waitFor({ state: 'hidden' }); }, 5: async () => { await page.getByTestId('comparison').getByText('$358,750').waitFor(); }, 6: async () => { await btn(page, 'Generate draft').click(); await btn(page, 'Submit for review').click(); }, 7: async () => { await page.getByTestId('events').getByText('Message submitted for review').first().waitFor(); } };
+    for (let i = 1; i <= 7; i++) { await w.getByText(`Step ${i} of 7`).waitFor(); words += (await w.innerText()).split(/\s+/).length; if (act[i]) { await act[i](); clicks += i === 6 ? 2 : i === 3 ? 2 : i === 2 ? 1 : 0; } await w.getByRole('button', { name: i === 7 ? 'Finish' : 'Next' }).click(); clicks++; }
+    const machine = (Date.now() - t) / 1000, total = machine + words / 200 * 60 + clicks * 4; assert.deepEqual(errors, []); assert.ok(total < 120, `Estimate is ${total.toFixed(0)} s`); return `Estimate ${total.toFixed(0)} s: ${machine.toFixed(1)} s machine time, ${words} words at 200 a minute, ${clicks} actions at 4 s. No person was timed`;
   }),
   run('checks', 'draw', 'Random claim draw', async ({ page, go }) => { await go('/features'); await btn(page, 'Draw Three Random Claims').click(); const n = await page.getByTestId('drawn').locator('> li .serif').allInnerTexts(); assert.equal(new Set(n).size, 3); return `Drew three distinct claims: ${n.join(', ')}`; }),
   run('checks', 'prompt', 'Master Prompt published verbatim', async ({ page, go }) => { await go('/prompt'); const f = await dl(page, () => btn(page, 'Download').click()); assert.equal(f.body, readFileSync('MASTER_PROMPT.md', 'utf8')); return `Download is identical to MASTER_PROMPT.md (${f.body.length} characters)`; }),

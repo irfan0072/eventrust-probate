@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Download, RotateCcw } from 'lucide-react';
 import { Arrow, Box, DiagramFrame, type BoxSpec, type Edge } from '@/components/diagrams';
-import { Badge, Button, Confirm, Input, Notice, PageHeader, Panel, SyntheticTag, TableWrap, type Tone } from '@/components/ui';
+import { Badge, Button, Confirm, Input, Notice, PageHeader, Panel, TableWrap, type Tone } from '@/components/ui';
 import { repository } from '@/data/repository';
 import { totalsFor } from '@/domain/finance';
 import { RULES } from '@/domain/automation';
@@ -55,16 +55,16 @@ export default function DataGov() {
   };
   return (
     <>
-      <PageHeader title="Data governance" sub="What EverTrust stores, how records relate, how sensitive they are and how to remove them." actions={<SyntheticTag />} />
+      <PageHeader title="Data governance" sub="What EverTrust stores, how records relate, how sensitive they are and how to remove them." />
       <div className="space-y-5">
         <Panel title="Your data in this browser">
           <p className="mb-3 max-w-[72ch]">Storage location: <strong>{repository.location}</strong>. Nothing is sent to a server when you edit a record. Retention preference: {s.settings.retentionDays} days. It is a recorded policy, and this demo does not delete records automatically.</p>
           <div className="flex flex-wrap gap-2">
             <Button icon={Download} variant="primary" need="data.export" onClick={json}>Export all data (JSON)</Button>
             <Button icon={Download} need="data.export" onClick={csv}>Export inventory (CSV)</Button>
-            <Button icon={RotateCcw} variant="danger" need="data.reset" onClick={() => setAsk(true)}>Reset demo data</Button>
+            <Button icon={RotateCcw} variant="danger" need="data.reset" onClick={() => setAsk(true)}>Reset sample data</Button>
           </div>
-          {(!canReset || !canExport) && <div className="mt-3"><Notice title="A different role is needed" action={<Button small onClick={() => setRole('admin')}>Switch to Administrator</Button>}>{canExport ? 'Only the Administrator role can reset demo data.' : 'The Beneficiary role cannot export or reset data.'}</Notice></div>}
+          {(!canReset || !canExport) && <div className="mt-3"><Notice title="A different role is needed" action={<Button small onClick={() => setRole('admin')}>Switch to Administrator</Button>}>{canExport ? 'Only the Administrator role can reset sample data.' : 'The Beneficiary role cannot export or reset data.'}</Notice></div>}
         </Panel>
         <Panel title="Record relationships" aside={<span className="text-muted">Select a record to see its links</span>}>
           <DiagramFrame width={880} height={362} title="Record relationships" desc="Each box is a record type. Lines show links between them.">
@@ -85,7 +85,7 @@ export default function DataGov() {
           </Panel>
         </div>
       </div>
-      <Confirm open={ask} onClose={() => setAsk(false)} onConfirm={reset} danger confirm="Reset demo data" title="Reset demo data?"><p>This removes every estate, edit, scenario, message and audit event stored in this browser. A fresh synthetic set replaces them. You cannot undo this. Export first if you want a copy.</p></Confirm>
+      <Confirm open={ask} onClose={() => setAsk(false)} onConfirm={reset} danger confirm="Reset sample data" title="Reset sample data?"><p>This removes every estate, edit, scenario, message and audit event stored in this browser. A fresh synthetic set replaces them. You cannot undo this. Export first if you want a copy.</p></Confirm>
     </>
   );
 }

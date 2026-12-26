@@ -5,7 +5,7 @@ import { estateSlice, liquidityWarnings, totalsFor } from '@/domain/finance';
 import { alerts, nextBestAction, readiness } from '@/domain/readiness';
 import { cap, daysUntil, dueLabel, fmtDate, fmtTime, pct, usd } from '@/domain/util';
 import { can } from '@/domain/permissions';
-import { Badge, Disclosure, Empty, LinkButton, Meter, Notice, PageHeader, Panel, severityTone, SyntheticTag } from '@/components/ui';
+import { Badge, Disclosure, Empty, LinkButton, Meter, Notice, PageHeader, Panel, severityTone } from '@/components/ui';
 import { Allocation, Waterfall } from '@/components/charts';
 
 export function ReadinessList({ estateId }: { estateId: string }) {
@@ -16,7 +16,7 @@ function BeneficiaryHome() {
   const s = useApp(), b = s.beneficiaries.find((x) => x.id === 'ew-olivia');
   if (!b) return <Empty title="No beneficiary record">The demonstration beneficiary was removed. An administrator can reset the demo data.</Empty>;
   const e = estateSlice(s, b.estateId), t = totalsFor(s, b.estateId), mine = t.allocations.find((a) => a.beneficiaryId === b.id)!, msgs = e.messages.filter((m) => m.beneficiaryId === b.id && m.status === 'simulated outbox');
-  return <><PageHeader title={`Welcome, ${b.name.split(' ')[0]}`} sub={`${e.estate!.name}. You see only your own information.`} actions={<SyntheticTag />} />
+  return <><PageHeader title={`Welcome, ${b.name.split(' ')[0]}`} sub={`${e.estate!.name}. You see only your own information.`} />
     <div className="grid gap-4 lg:grid-cols-3"><Panel title="Your recorded share"><p className="serif num text-4xl">{pct(b.shareBps)}</p><p className="mt-2">Current projection: <strong className="num">{usd(mine.cents)}</strong></p><p className="mt-2 text-[13px] text-muted">An estimate, not an entitlement. Status: {e.approval?.status ?? 'Draft'}.</p></Panel><Panel title="Estate progress"><p className="text-lg">{e.estate!.stage}</p><p className="mt-2 text-muted">Executor: {e.estate!.executor}</p></Panel><Panel title="Your details"><dl className="space-y-1.5"><div className="flex justify-between"><dt className="text-muted">Email</dt><dd>{b.email}</dd></div><div className="flex justify-between"><dt className="text-muted">Contact by</dt><dd>{b.preference}</dd></div><div className="flex justify-between"><dt className="text-muted">Identity</dt><dd>{b.verified ? 'Verified' : 'Not verified'}</dd></div></dl></Panel></div>
     <Panel className="mt-4" title="Messages to you">{msgs.length ? msgs.map((m) => <article key={m.id} className="border-b py-3 last:border-0"><h3 className="text-base">{m.subject}</h3><p className="text-xs text-muted">{fmtTime(m.updatedAt)}</p><p className="mt-2 whitespace-pre-line">{m.body}</p></article>) : <p className="text-muted">No messages yet.</p>}</Panel></>;
 }

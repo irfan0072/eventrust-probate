@@ -43,6 +43,7 @@ No variable is required. Without a model credential the assistant uses **Local R
 
 | Variable | Where | Purpose |
 |---|---|---|
+| `AVERY_DEMO_ENABLED` | Server only | `api/avery.ts` stays off unless this is `true`. |
 | `ANTHROPIC_API_KEY` | Server only | Lets `api/avery.ts` call Claude. Never use a `VITE_` prefix. |
 | `AVERY_MODEL` | Server only | Optional model ID. The default is `claude-opus-5-6`, which needs 30-day data retention. |
 | `VITE_REPO_URL` | Build | Repository link shown on `/project`. |
@@ -75,6 +76,29 @@ React pages
 | `api` | Optional model function |
 | `tests`, `e2e` | Unit tests and browser verification |
 
+## Private workspace
+
+A separate workspace for real teams lives at `/workspace`, with its own code, sign-in, server API and database. It never reads or imports demo records. On the public site it stays closed, because no private project is configured.
+
+| Path | Contents |
+|---|---|
+| `src/private` | Sign-in and workspace screens, loaded only on private routes |
+| `functions/src` | API, permission matrix, domain services and database access |
+| `functions/test`, `e2e/private.mjs` | Service tests and a browser journey |
+| `scripts` | Emulators, first administrator and recovery test |
+
+Run it on your own machine (Java 17 and the Firebase CLI are needed):
+
+```bash
+cd functions && npm install && cd ..
+npm run emulators
+npm run e2e:private     # in a second terminal
+npm run test:emulator   # service tests against the Firestore emulator
+npm run test:recovery   # direct access refused, backup and restore
+```
+
+See [docs/upgrade/SETUP.md](docs/upgrade/SETUP.md) for production steps and [docs/upgrade/QA_REPORT.md](docs/upgrade/QA_REPORT.md) for what was checked.
+
 ## Test
 
 ```bash
@@ -92,14 +116,15 @@ node e2e/verify.mjs https://your-site.example # check a deployed site
 Configuration is included for Firebase Hosting, Vercel and Netlify. Each sends unknown paths to `index.html`.
 
 ```bash
-npm run build && firebase deploy --only hosting --project your-project-id
+npm run build && firebase deploy --config firebase.demo.json --only hosting --project your-project-id
 ```
 
-`api/avery.ts` runs on Vercel. The other hosts serve the static application in Local Rules mode.
+`firebase.demo.json` publishes the public demo only. `firebase.json` also describes the private API and must not be deployed before the steps in [docs/upgrade/SETUP.md](docs/upgrade/SETUP.md) are complete. `api/avery.ts` runs on Vercel. The other hosts serve the static application in Local Rules mode.
 
 ## Limitations
 
-- There is no production sign-in, server database or encryption of stored records. Roles demonstrate permissions in the browser and do not secure a server.
+- The public demo has no sign-in and does not encrypt records. Its roles demonstrate permissions in the browser and do not secure a server.
+- The private workspace passes its tests in local emulators only. It is not deployed and is not ready for client data.
 - Data stays in one browser. Clearing site data removes it.
 - Scanned PDFs are not read.
 - Extraction uses patterns and can miss unusual formats. A person must confirm each field.

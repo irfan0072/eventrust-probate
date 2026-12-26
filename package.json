@@ -14,7 +14,9 @@
     "build:api": "node functions/build.mjs",
     "emulators": "node scripts/emulators.mjs",
     "test:emulator": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 vitest run functions",
-    "e2e:private": "node e2e/private.mjs"
+    "e2e:private": "node e2e/private.mjs",
+    "test:recovery": "node scripts/recovery-test.mjs",
+    "e2e:visual": "node e2e/visual.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

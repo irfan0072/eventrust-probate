@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, u
 import { AlertTriangle, CheckCircle2, CircleAlert, Info, X, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Action } from '@/domain/permissions';
+import { cap } from '@/domain/util';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -38,7 +39,7 @@ export function Disclosure({ title, aside, children, open: start = false, id }: 
 }
 export type Tone = 'good' | 'warn' | 'bad' | 'info' | 'neutral' | 'gold';
 const T: Record<Tone, string> = { good: 'bg-mint text-[#0a5c4c]', warn: 'bg-sand text-golddeep', gold: 'bg-sand text-golddeep', bad: 'bg-dangerbg text-danger', info: 'bg-[#eaf0f6] text-[#2c4f77]', neutral: 'bg-[#eef1ee] text-[#4b5a54]' };
-export const Badge = ({ tone = 'neutral', children, icon: Icon }: { tone?: Tone; children: ReactNode; icon?: LucideIcon }) => <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium', T[tone])}>{Icon && <Icon size={12} aria-hidden />}{children}</span>;
+export const Badge = ({ tone = 'neutral', children, icon: Icon }: { tone?: Tone; children: ReactNode; icon?: LucideIcon }) => <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium', T[tone])}>{Icon && <Icon size={12} aria-hidden />}{typeof children === 'string' ? cap(children) : children}</span>;
 export const severityTone = (s: string): Tone => (s === 'critical' ? 'bad' : s === 'warning' || s === 'high' ? 'warn' : s === 'info' ? 'info' : 'neutral');
 export function Notice({ tone = 'info', title, children, action }: { tone?: Tone; title?: string; children?: ReactNode; action?: ReactNode }) {
   const I = tone === 'good' ? CheckCircle2 : tone === 'bad' ? CircleAlert : tone === 'warn' || tone === 'gold' ? AlertTriangle : Info;
@@ -73,7 +74,9 @@ export function Confirm({ open, title, children, confirm = 'Confirm', danger, on
   return <Dialog open={open} onClose={onClose} title={title} footer={<><Button onClick={onClose}>Cancel</Button><Button variant={danger ? 'danger' : 'primary'} onClick={() => { onConfirm(); onClose(); }}>{confirm}</Button></>}>{children}</Dialog>;
 }
 export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: { id: T; label: string; count?: number }[]; value: T; onChange(v: T): void; label: string }) {
-  return <div role="tablist" aria-label={label} className="no-print mb-4 flex gap-1 overflow-x-auto border-b" onKeyDown={(e) => { const i = tabs.findIndex((t) => t.id === value), n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (n >= 0 && n < tabs.length) { onChange(tabs[n].id); (e.currentTarget.children[n] as HTMLElement).focus(); } }}>
+  const bar = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => { const b = bar.current, t = b?.querySelector<HTMLElement>('[aria-selected=true]'); if (b && t) b.scrollLeft = t.offsetLeft - b.offsetLeft - (b.clientWidth - t.offsetWidth) / 2; }, [value]);
+  return <div ref={bar} role="tablist" aria-label={label} className="no-print mb-4 flex gap-1 overflow-x-auto border-b" onKeyDown={(e) => { const i = tabs.findIndex((t) => t.id === value), n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (n >= 0 && n < tabs.length) { onChange(tabs[n].id); (e.currentTarget.children[n] as HTMLElement).focus(); } }}>
     {tabs.map((t) => <button key={t.id} role="tab" type="button" aria-selected={t.id === value} tabIndex={t.id === value ? 0 : -1} onClick={() => onChange(t.id)} className={cx('-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 font-medium', t.id === value ? 'border-emerald text-ink' : 'border-transparent text-muted hover:text-ink')}>{t.label}{t.count != null && <span className="ml-1.5 text-xs text-muted">{t.count}</span>}</button>)}
   </div>;
 }
