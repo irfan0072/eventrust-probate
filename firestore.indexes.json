@@ -1,0 +1,1 @@
+{ "indexes": [{ "collectionGroup": "audit", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "estateId", "order": "ASCENDING" }, { "fieldPath": "at", "order": "DESCENDING" }] }], "fieldOverrides": [] }

@@ -9,3 +9,11 @@ dist
 .netlify
 .firebase
 e2e/shots
+functions/lib
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.secret.local
+functions/.env*
+!functions/.env.example
+!functions/.env.demo-evertrust

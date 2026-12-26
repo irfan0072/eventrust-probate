@@ -25,7 +25,7 @@ export function approvalSnapshot(s: AppState, estateId: string): ApprovalSnapsho
   e.obligations.forEach((o) => rows.push([`obligation:${o.id}`, { label: o.name, name: o.name, type: o.kind, amount: o.amountCents, status: o.status, verification: o.verified, creditor: o.creditor, evidence: cite(o.evidenceIds) }]));
   e.beneficiaries.forEach((b) => rows.push([`beneficiary:${b.id}`, { label: b.name, name: b.name, relationship: b.relationship, share: b.shareBps, email: b.email, verification: b.verified, instruction: b.instruction, evidence: cite([b.instructionDocId]) }]));
   cited.forEach((id) => { const d = e.documents.find((x) => x.id === id); rows.push([`document:${id}`, d ? { label: d.title, status: d.status, version: d.version, content: docContentHash(d) } : { label: 'Linked document', status: 'deleted' }]); });
-  return { v: SNAPSHOT_VERSION, policy: { requireEvidence: p.requireEvidence, requireBeneficiaryVerification: p.requireBeneficiaryVerification, requireObligationVerification: p.requireObligationVerification }, records: Object.fromEntries(rows.sort(([a], [b]) => (a < b ? -1 : 1))) };
+  return { v: SNAPSHOT_VERSION, policy: { requireEvidence: p.requireEvidence, requireBeneficiaryVerification: p.requireBeneficiaryVerification, requireObligationVerification: p.requireObligationVerification, version: p.version ?? 1 }, records: Object.fromEntries(rows.sort(([a], [b]) => (a < b ? -1 : 1))) };
 }
 export const snapshotDigest = (x: ApprovalSnapshot) => contentHash(JSON.stringify(x));
 

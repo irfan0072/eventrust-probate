@@ -1,0 +1,3 @@
+rules_version = '2';
+// Files are served only by the server API. Browsers have no direct access.
+service firebase.storage { match /b/{bucket}/o { match /{path=**} { allow read, write: if false; } } }

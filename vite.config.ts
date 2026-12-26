@@ -13,5 +13,5 @@ export default defineConfig({
     chunkSizeWarningLimit: 900,
     rollupOptions: { output: { manualChunks: { react: ['react', 'react-dom', 'react-router-dom'] } } },
   },
-  test: { environment: 'node', include: ['tests/**/*.test.ts'] },
+  test: { environment: 'node', include: ['tests/**/*.test.ts', 'functions/test/**/*.test.ts'] },
 });

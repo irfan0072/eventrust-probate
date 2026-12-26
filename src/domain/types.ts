@@ -65,7 +65,7 @@ export interface Approval {
   snapshot?: ApprovalSnapshot; history?: ApprovalEvent[];
 }
 export type SnapshotRecord = { label: string } & Record<string, string | number | boolean>;
-export interface ApprovalSnapshot { v: number; policy: Pick<Settings['policy'], 'requireEvidence' | 'requireBeneficiaryVerification' | 'requireObligationVerification'>; records: Record<string, SnapshotRecord> }
+export interface ApprovalSnapshot { v: number; policy: Pick<Settings['policy'], 'requireEvidence' | 'requireBeneficiaryVerification' | 'requireObligationVerification' | 'version'>; records: Record<string, SnapshotRecord> }
 export interface ApprovalEvent { event: 'requested' | 'approved' | 'invalidated' | 'returned'; at: string; actor: string; actorId: string; reason: string; distributableCents: Cents }
 export type AgentId = 'intake' | 'evidence' | 'timeline' | 'financial' | 'communication' | 'governance' | 'orchestrator';
 export type Severity = 'critical' | 'warning' | 'info';
@@ -88,7 +88,7 @@ export interface AuditEvent {
 }
 export interface Settings {
   reminderDays: number; rules: Record<RuleId, boolean>; agents: Record<Exclude<AgentId, 'orchestrator'>, boolean>;
-  policy: { requireEvidence: boolean; requireBeneficiaryVerification: boolean; requireObligationVerification: boolean; requireMessageReview: boolean };
+  policy: { requireEvidence: boolean; requireBeneficiaryVerification: boolean; requireObligationVerification: boolean; requireMessageReview: boolean; version?: number };
   retentionDays: number; localOnly: boolean; externalConsent: boolean; organization: string;
 }
 export interface AppState {

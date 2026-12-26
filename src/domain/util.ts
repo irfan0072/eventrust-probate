@@ -24,8 +24,16 @@ export const parsePercent = (s: string): number | null => {
 };
 const pad = (n: number) => String(n).padStart(2, '0');
 export const isoDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-export const dayOffset = (n: number, from = new Date()) => { const d = new Date(from); d.setDate(d.getDate() + n); return isoDate(d); };
-export const daysUntil = (iso: string, now = new Date()) => {
+let clock = () => new Date();
+/** Runs synchronous date logic at a fixed moment, for example "now" in an organization's time zone. */
+export const withClock = <T>(at: Date, fn: () => T): T => { const old = clock; clock = () => new Date(at); try { return fn(); } finally { clock = old; } };
+/** A Date whose local calendar fields match the wall clock in `zone`. Use it only for calendar-day comparisons. */
+export const zonedNow = (zone: string, at = new Date()) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(at).map((x) => [x.type, Number(x.value)]));
+  return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+};
+export const dayOffset = (n: number, from = clock()) => { const d = new Date(from); d.setDate(d.getDate() + n); return isoDate(d); };
+export const daysUntil = (iso: string, now = clock()) => {
   const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
 };
