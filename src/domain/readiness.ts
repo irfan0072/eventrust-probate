@@ -5,6 +5,8 @@ import { daysUntil, dueLabel, usd } from './util';
 export interface ReadinessPart { key: string; label: string; weight: number; score: number; missing: { text: string; link: string }[]; improve: string }
 export interface Readiness { score: number; parts: ReadinessPart[] }
 const ratio = (ok: number, total: number) => (total ? ok / total : 1);
+/** An estate with nothing recorded is not ready, so an empty group scores zero and says what to add. */
+const EMPTY = { documents: 'No documents or assets are recorded', financial: 'No assets or liabilities are recorded', review: 'Nothing has been submitted for review' };
 
 /** Weighted readiness derived only from live records: 30 / 25 / 20 / 15 / 10. */
 export function readiness(s: AppState, estateId: string): Readiness {
@@ -41,6 +43,8 @@ export function readiness(s: AppState, estateId: string): Readiness {
     { key: 'review', label: 'Human review', weight: 10, score: ratio(reviews.filter((r) => r.ok).length, reviews.length),
       missing: reviews.filter((r) => !r.ok).map(({ text, link }) => ({ text, link })), improve: 'Review documents, messages and open findings.' },
   ];
+  const none: [string, boolean][] = [['documents', !required.length && !included.length], ['financial', !fin.length], ['review', !reviews.length]];
+  for (const [key, empty] of none) if (empty) { const p = parts.find((x) => x.key === key)!; p.score = 0; p.missing = [{ text: EMPTY[key as keyof typeof EMPTY], link: key === 'financial' ? `/assets${q}` : `/documents${q}` }]; }
   return { score: Math.round(parts.reduce((n, p) => n + p.weight * p.score, 0)), parts };
 }
 

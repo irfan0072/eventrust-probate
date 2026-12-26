@@ -55,4 +55,4 @@ export function Inventory({ estateId }: { estateId: string }) {
     {tab === 'waterfall' && <Panel title="From included assets to distributable estate"><Waterfall t={t} height={290} /><ul className="mt-3 list-disc space-y-1 pl-5 text-muted">{liquidityWarnings(t).map((w) => <li key={w}>{w}</li>)}<li>Excluded: {usd(t.excludedCents)}. Unresolved: {usd(t.unresolvedCents)}. Neither is in the projection.</li></ul></Panel>}
     <FinanceDrawer edit={edit} onClose={close} /></>;
 }
-export default function Assets() { const s = useApp(); return <Gate need="finance.view"><PageHeader title="Financial inventory" sub="Every total on this page is calculated from the records below." /><Inventory key={s.estateId} estateId={s.estateId} /></Gate>; }
+export default function Assets() { const s = useApp(); return <Gate need="finance.view"><PageHeader title="Assets" /><Inventory key={s.estateId} estateId={s.estateId} /></Gate>; }

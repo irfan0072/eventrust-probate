@@ -20,7 +20,7 @@ class Boundary extends Component<{ children: ReactNode; k: string }, { err: Erro
   state = { err: null as Error | null };
   static getDerivedStateFromError(err: Error) { return { err }; }
   componentDidUpdate(p: { k: string }) { if (p.k !== this.props.k && this.state.err) this.setState({ err: null }); }
-  render() { return this.state.err ? <div className="panel mx-auto mt-10 max-w-xl"><Empty title="This page could not be shown" action={<><Button variant="primary" onClick={() => location.reload()}>Reload page</Button><LinkButton to="/app">Go to dashboard</LinkButton></>}>{this.state.err.message}. Your saved records were not changed.</Empty></div> : this.props.children; }
+  render() { return this.state.err ? <div className="panel mx-auto mt-10 max-w-xl"><Empty page title="This page could not be shown" action={<><Button variant="primary" onClick={() => location.reload()}>Reload page</Button><LinkButton to="/app">Go to overview</LinkButton></>}>{this.state.err.message}. Your saved records were not changed.</Empty></div> : this.props.children; }
 }
 const Loading = () => <div role="status" aria-label="Loading" className="animate-pulse space-y-4"><div className="h-8 w-56 rounded bg-[#e3e9e5]" /><div className="h-32 rounded-xl bg-[#e9eeea]" /><div className="h-64 rounded-xl bg-[#e9eeea]" /></div>;
 function Demo({ role, to }: { role: Role; to: string }) {
@@ -28,7 +28,7 @@ function Demo({ role, to }: { role: Role; to: string }) {
   useEffect(() => { setRole(role); if (role === 'executor') setEstate('eleanor-whitmore'); }, [role, setRole, setEstate]);
   return <Navigate to={to} replace />;
 }
-const NotFound = () => <div className="panel mx-auto mt-10 max-w-xl"><Empty title="Page not found" action={<><LinkButton variant="primary" to="/app">Go to dashboard</LinkButton><LinkButton to="/judges">Open Judge Hub</LinkButton></>}>Check the address, or choose a page from All pages.</Empty></div>;
+const NotFound = () => <div className="panel mx-auto mt-10 max-w-xl"><Empty page title="Page not found" action={<><LinkButton variant="primary" to="/app">Go to overview</LinkButton><LinkButton to="/judges">Open Judge Hub</LinkButton></>}>Check the address, or find the page in the Judge Hub.</Empty></div>;
 function Pages() {
   const loc = useLocation();
   return <Boundary k={loc.pathname}><Suspense fallback={<Loading />}><Routes>

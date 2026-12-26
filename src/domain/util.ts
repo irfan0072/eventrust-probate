@@ -63,3 +63,4 @@ export const download = (name: string, text: string, type = 'text/plain') => {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 };
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);

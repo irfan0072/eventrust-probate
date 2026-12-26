@@ -44,5 +44,5 @@ export function Simulator({ estateId }: { estateId: string }) {
 }
 export default function Distributions() {
   const s = useApp(), [p, setP] = useSearchParams(), tab = p.get('tab') === 'simulator' ? 'simulator' : 'review', e = s.estates.find((x) => x.id === s.estateId);
-  return <Gate need="distribution.view"><PageHeader title="Distributions" sub="Illustrative projections. A person must review every distribution, and EverTrust never makes payments." />{e ? <><Tabs label="Distribution views" value={tab} onChange={(v) => setP({ tab: v })} tabs={[{ id: 'review', label: 'Review and approval' }, { id: 'simulator', label: 'What changes if...?' }]} />{tab === 'review' ? <Review key={s.estateId} estateId={s.estateId} /> : <Simulator key={s.estateId} estateId={s.estateId} />}</> : <Empty title="No estate selected" />}</Gate>;
+  return <Gate need="distribution.view"><PageHeader title="Distributions" sub="Projections only. Two people must approve, and no payment is made." />{e ? <><Tabs label="Distribution views" value={tab} onChange={(v) => setP({ tab: v })} tabs={[{ id: 'review', label: 'Review and approval' }, { id: 'simulator', label: 'What changes if...?' }]} />{tab === 'review' ? <Review key={s.estateId} estateId={s.estateId} /> : <Simulator key={s.estateId} estateId={s.estateId} />}</> : <Empty title="No estate selected" />}</Gate>;
 }

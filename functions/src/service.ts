@@ -184,7 +184,7 @@ export async function command(c: Call, org: string, id: string, body: unknown) {
   const p = parse(commandInput, body), at = c.ports.now(); if (!isCommand(p.type)) throw invalid('This action is not supported.'); const type = p.type;
   return c.ports.db.tx(async (t) => {
     const m = await authorize(t, c.me, org, COMMANDS[type].need, id), k = await once<{ revision: number; recordId: string }>(t, org, c.me.uid, p.idempotencyKey, { ...p, id }), w = need(await loadEstate(t, org, id)); if (k.hit) return k.hit;
-    if (w.estate.rev !== p.expectedRevision) throw conflict('stale', 'Someone else changed this estate. Your change was not saved. Reload to see the latest records.');
+    if (w.estate.rev !== p.expectedRevision) throw conflict('stale', 'Someone else changed this estate. Your change was not saved. The latest records are shown now. Check them, then save again.');
     const before = cloneWork(w), who = { id: m.uid, name: m.name }, log = runCommand(type, w, p.payload, who, at.toISOString()), extra: AuditInput[] = [];
     settle(w, who, extra, { org, correlationId: c.cid }, at); saveEstate(t, org, before, w);
     writeAudit(t, { ...base(c, org, m.name), estateId: id, action: log.action, recordType: log.recordType, recordId: log.recordId, detail: log.detail }, at); extra.forEach((x) => writeAudit(t, x, at));

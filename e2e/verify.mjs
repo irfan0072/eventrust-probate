@@ -12,7 +12,7 @@ const remote = !base.includes('localhost');
 const E = 'eleanor-whitmore', shots = 'e2e/shots'; mkdirSync(shots, { recursive: true });
 // HTTP/2 only: some networks slow HTTP/3 so much that downloads stall.
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-quic'] });
-const ROUTES = ['/', '/app', '/demo-user', '/demo-admin', '/cases', `/cases/${E}`, '/assets', '/beneficiaries', '/distributions', '/documents', '/timeline', '/communications', '/assistant', '/admin?as=admin', '/features', '/prompt', '/docs', '/documentation', '/presentation', '/pitchdeck', '/architecture', '/data', '/security', '/audit', '/judges', '/project'];
+const ROUTES = ['/', '/app', '/demo-user', '/demo-admin', '/cases', `/cases/${E}`, '/assets', '/beneficiaries', '/distributions', '/documents', '/timeline', '/communications', '/assistant', '/admin', '/features', '/prompt', '/docs', '/documentation', '/presentation', '/pitchdeck', '/architecture', '/data', '/security', '/audit', '/judges', '/project'];
 
 async function session(fn, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 }, acceptDownloads: true, ...opts }), page = await ctx.newPage(), errors = [];
@@ -94,6 +94,17 @@ const jobs = [
   }),
   run('checks', 'keys', 'Search shortcut and slide keys', async ({ page, go }) => {
     await go('/app?as=executor'); await page.keyboard.press('Control+k'); await page.getByLabel('Search estates, records and pages').fill('Lakeside'); await page.keyboard.press('Enter'); await page.waitForURL(/documents|timeline|assets/); await go('/pitchdeck'); const a = await text(page.locator('main')); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300); assert.notEqual(await text(page.locator('main')), a); return 'Ctrl+K opened search, Enter opened a record, and arrow keys changed slides';
+  }),
+  run('checks', 'admin', 'Direct visit to /admin', async ({ page, go }) => {
+    await go('/admin'); await page.getByText('Not available to the Executor role').waitFor(); await page.getByText('Sample data only. No sign-in is needed.').waitFor(); assert.equal(await page.getByRole('tab').count(), 0); await btn(page, 'Open sample administrator view').click(); await page.getByRole('heading', { name: 'Administration', exact: true }).waitFor(); assert.equal(await page.getByLabel('Demo role').inputValue(), 'admin'); return 'A first visit kept the executor out and opened the sample administrator view with one deliberate click';
+  }),
+  run('checks', 'nav', 'Navigation follows the role', async ({ page, go }) => {
+    const items = async () => (await page.getByRole('navigation', { name: 'Main' }).getByRole('link').allInnerTexts()).map((x) => x.trim()), main = ['Overview', 'Estates', 'Finances', 'Documents', 'Tasks', 'Messages'];
+    await go('/app?as=executor'); assert.deepEqual(await items(), [...main, 'Avery', 'Audit history']); await go('/app?as=admin'); assert.deepEqual(await items(), [...main, 'Avery', 'Audit history', 'Administration']); await go('/app?as=beneficiary'); assert.deepEqual(await items(), ['Overview']);
+    for (const p of ['/assets', '/beneficiaries', '/distributions']) { await go(`${p}?as=executor`); assert.equal(await page.getByRole('navigation', { name: 'Finances' }).locator('[aria-current=page]').count(), 1); assert.equal(await page.getByRole('navigation', { name: 'Main' }).locator('[aria-current=page]').innerText(), 'Finances'); } return 'Six main destinations, role-specific extras, and Finances stays selected on its three pages';
+  }),
+  run('checks', 'isolated', 'Private workspace is closed on this site', async ({ page, errors }) => {
+    for (const p of ['/workspace', '/login', '/register', '/workspace/any/estates/x']) { await page.goto(base + p); await page.getByRole('heading', { name: 'Private workspace is not available here' }).waitFor(); assert.ok(!/Whitmore|Password/.test(await page.locator('body').innerText())); } assert.deepEqual(errors, []); return 'Private addresses show one closed message, no form and no sample records';
   }),
   run('checks', 'draw', 'Random claim draw', async ({ page, go }) => { await go('/features'); await btn(page, 'Draw Three Random Claims').click(); const n = await page.getByTestId('drawn').locator('> li .serif').allInnerTexts(); assert.equal(new Set(n).size, 3); return `Drew three distinct claims: ${n.join(', ')}`; }),
   run('checks', 'prompt', 'Master Prompt published verbatim', async ({ page, go }) => { await go('/prompt'); const f = await dl(page, () => btn(page, 'Download').click()); assert.equal(f.body, readFileSync('MASTER_PROMPT.md', 'utf8')); return `Download is identical to MASTER_PROMPT.md (${f.body.length} characters)`; }),

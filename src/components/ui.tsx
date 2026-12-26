@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { AlertTriangle, CheckCircle2, CircleAlert, Info, X, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Action } from '@/domain/permissions';
@@ -31,6 +31,11 @@ export function PageHeader({ title, sub, actions }: { title: string; sub?: React
 export function Panel({ title, aside, children, className, pad = true, id }: { title?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string; pad?: boolean; id?: string }) {
   return <section id={id} className={cx('panel min-w-0', className)}>{title && <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3"><h2 className="text-[17px]">{title}</h2>{aside}</div>}<div className={pad ? 'p-4' : ''}>{children}</div></section>;
 }
+/** Secondary detail that stays closed, and is not built, until someone opens it. */
+export function Disclosure({ title, aside, children, open: start = false, id }: { title: ReactNode; aside?: ReactNode; children: ReactNode; open?: boolean; id?: string }) {
+  const [seen, setSeen] = useState(start);
+  return <details id={id} className="panel min-w-0" open={start} onToggle={(e) => e.currentTarget.open && setSeen(true)}><summary className="px-4 py-3"><span className="inline-flex w-[calc(100%-20px)] flex-wrap items-center justify-between gap-2 align-middle"><span className="font-medium">{title}</span>{aside}</span></summary>{seen && <div className="border-t p-4">{children}</div>}</details>;
+}
 export type Tone = 'good' | 'warn' | 'bad' | 'info' | 'neutral' | 'gold';
 const T: Record<Tone, string> = { good: 'bg-mint text-[#0a5c4c]', warn: 'bg-sand text-golddeep', gold: 'bg-sand text-golddeep', bad: 'bg-dangerbg text-danger', info: 'bg-[#eaf0f6] text-[#2c4f77]', neutral: 'bg-[#eef1ee] text-[#4b5a54]' };
 export const Badge = ({ tone = 'neutral', children, icon: Icon }: { tone?: Tone; children: ReactNode; icon?: LucideIcon }) => <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium', T[tone])}>{Icon && <Icon size={12} aria-hidden />}{children}</span>;
@@ -39,7 +44,7 @@ export function Notice({ tone = 'info', title, children, action }: { tone?: Tone
   const I = tone === 'good' ? CheckCircle2 : tone === 'bad' ? CircleAlert : tone === 'warn' || tone === 'gold' ? AlertTriangle : Info;
   return <div className={cx('flex flex-wrap items-start gap-2.5 rounded-lg px-3.5 py-3 sm:flex-nowrap', T[tone])}><I size={17} className="mt-0.5 shrink-0" aria-hidden /><div className="min-w-0 flex-1 basis-[calc(100%-32px)] text-[13.5px] sm:basis-0">{title && <strong className="block font-semibold">{title}</strong>}{children}</div>{action}</div>;
 }
-export const Empty = ({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) => <div className="px-6 py-10 text-center"><p className="serif text-lg">{title}</p>{children && <p className="mx-auto mt-1 max-w-md text-muted">{children}</p>}{action && <div className="mt-4 flex justify-center gap-2">{action}</div>}</div>;
+export const Empty = ({ title, children, action, page }: { title: string; children?: ReactNode; action?: ReactNode; page?: boolean }) => <div className="px-6 py-10 text-center">{page ? <h1 className="text-xl">{title}</h1> : <p className="serif text-lg">{title}</p>}{children && <p className="mx-auto mt-1 max-w-md text-muted">{children}</p>}{action && <div className="mt-4 flex flex-wrap justify-center gap-2">{action}</div>}</div>;
 
 export function Input({ label, hint, className, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }) {
   const id = useId();
@@ -79,4 +84,4 @@ export function TableWrap({ children }: { children: ReactNode }) {
   useLayoutEffect(() => { const t = ref.current; if (!t) return; const heads = [...t.querySelectorAll('thead th')].map((h) => h.textContent?.trim() ?? ''); t.querySelectorAll('tbody tr, tfoot tr').forEach((r) => { let c = 0; [...r.children].forEach((d) => { const span = (d as HTMLTableCellElement).colSpan; if (span === 1 && heads[c]) d.setAttribute('data-label', heads[c]); c += span; }); }); });
   return <div className="relative overflow-x-auto"><table ref={ref} className="stack w-full border-collapse">{children}</table></div>;
 }
-export const SyntheticTag = () => <Badge tone="gold">Synthetic data</Badge>;
+export const SyntheticTag = () => <Badge tone="gold">Sample data</Badge>;
