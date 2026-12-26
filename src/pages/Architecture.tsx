@@ -54,7 +54,7 @@ export default function Architecture() {
             { from: 0, to: 1, text: 'Save asset value' }, { from: 1, to: 1, text: 'Check permission and schema' }, { from: 1, to: 4, text: 'Record before and after' }, { from: 1, to: 2, text: 'Run rules' }, { from: 2, to: 3, text: 'Compare fingerprint' }, { from: 3, to: 2, text: 'Inputs changed', reply: true }, { from: 2, to: 4, text: 'Approval invalidated' }, { from: 1, to: 0, text: 'New totals', reply: true }]} />
         </Panel>
         <Panel title="Implemented now and planned for production" pad={false}>
-          <TableWrap><thead><tr><th className="th">Area</th><th className="th">Implemented in this build</th><th className="th">Future production</th></tr></thead><tbody>{TABLE.map(([a, b, c]) => <tr key={a}><td className="td min-w-40 align-top font-medium">{a}</td><td className="td min-w-64 align-top">{b}</td><td className="td min-w-64 align-top text-muted">{c}</td></tr>)}</tbody></TableWrap>
+          <TableWrap><thead><tr><th className="th">Area</th><th className="th">Implemented in this build</th><th className="th">Future production</th></tr></thead><tbody>{TABLE.map(([a, b, c]) => <tr key={a}><td className="td align-top font-medium">{a}</td><td className="td min-w-56 align-top">{b}</td><td className="td min-w-56 align-top text-muted">{c}</td></tr>)}</tbody></TableWrap>
         </Panel>
       </div>
     </>

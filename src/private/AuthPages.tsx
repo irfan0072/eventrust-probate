@@ -6,7 +6,7 @@ import { api, ApiFailure } from './api';
 import { AuthFrame, Err, failure } from './App';
 import * as a from './auth';
 
-const WHY: Record<string, string> = { ended: 'Your session has ended. Sign in again.', idle: 'You were signed out after 30 minutes without activity.' };
+const WHY: Record<string, string> = { signin: 'Sign in to continue.', ended: 'Your session has ended. Sign in again.', idle: 'You were signed out after 30 minutes without activity.' };
 /** An open invitation waits in this tab's memory of the address bar only. It is never stored. */
 let pending: { org: string; id: string; token: string } | null = null;
 const readInvite = () => { const h = new URLSearchParams(location.hash.slice(1)), v = { org: h.get('org') ?? '', id: h.get('id') ?? '', token: h.get('token') ?? '' }; if (v.org && v.id && v.token) { pending = v; history.replaceState(history.state, '', location.pathname); } return pending; };

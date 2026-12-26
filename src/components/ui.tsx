@@ -53,7 +53,7 @@ export function Input({ label, hint, className, ...p }: InputHTMLAttributes<HTML
 }
 export function Select({ label, options, className, hideLabel, ...p }: SelectHTMLAttributes<HTMLSelectElement> & { label: string; hideLabel?: boolean; options: readonly (string | { value: string; label: string })[] }) {
   const id = useId();
-  return <div className={className}><label htmlFor={id} className={hideLabel ? 'sr-only' : 'label'}>{label}</label><select id={id} {...p} className="field">{options.map((o) => (typeof o === 'string' ? <option key={o}>{o}</option> : <option key={o.value} value={o.value}>{o.label}</option>))}</select></div>;
+  return <div className={className}><label htmlFor={id} className={hideLabel ? 'sr-only' : 'label'}>{label}</label><select id={id} {...p} className="field">{options.map((o) => (typeof o === 'string' ? <option key={o} value={o}>{cap(o)}</option> : <option key={o.value} value={o.value}>{o.label}</option>))}</select></div>;
 }
 export function Textarea({ label, className, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
   const id = useId();

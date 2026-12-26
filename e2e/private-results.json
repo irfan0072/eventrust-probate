@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T11:46:16.523Z",
+  "at": "2026-12-26T12:10:12.580Z",
   "environment": "Firebase emulators on this computer",
   "passed": 23,
   "total": 23,
@@ -7,112 +7,112 @@
     {
       "name": "Private pages are closed to a visitor who is not signed in",
       "ok": true,
-      "ms": 4801
+      "ms": 117
     },
     {
       "name": "Registration needs a verified email",
       "ok": true,
-      "ms": 2758
+      "ms": 2208
     },
     {
       "name": "Registration alone gives no access",
       "ok": true,
-      "ms": 1699
+      "ms": 920
     },
     {
       "name": "Operator creates the first administrator, who must add a second step",
       "ok": true,
-      "ms": 4111
+      "ms": 3232
     },
     {
       "name": "Two invited people join with their own accounts",
       "ok": true,
-      "ms": 8270
+      "ms": 8928
     },
     {
       "name": "A used invitation and a wrong recipient are refused",
       "ok": true,
-      "ms": 3168
+      "ms": 2868
     },
     {
       "name": "Attorney creates an estate and the administrator assigns the executor",
       "ok": true,
-      "ms": 4326
+      "ms": 2004
     },
     {
       "name": "Executor records evidence, assets, an obligation and beneficiaries",
       "ok": true,
-      "ms": 4674
+      "ms": 2680
     },
     {
       "name": "Attorney reviews evidence and verifies records",
       "ok": true,
-      "ms": 2870
+      "ms": 2419
     },
     {
       "name": "Two people approve, and figures match on every screen",
       "ok": true,
-      "ms": 4130
+      "ms": 2736
     },
     {
       "name": "Beneficiary sees only their own statement and message",
       "ok": true,
-      "ms": 9331
+      "ms": 7917
     },
     {
       "name": "A later change ends the approval and withdraws the statement",
       "ok": true,
-      "ms": 2358
+      "ms": 1815
     },
     {
       "name": "Concurrent edits do not overwrite each other",
       "ok": true,
-      "ms": 2544
+      "ms": 1369
     },
     {
       "name": "An offline save keeps the form and saves nothing",
       "ok": true,
-      "ms": 194
+      "ms": 190
     },
     {
       "name": "Scenarios leave records unchanged until applied",
       "ok": true,
-      "ms": 1649
+      "ms": 1100
     },
     {
       "name": "Avery answers from server records and shows its mode",
       "ok": true,
-      "ms": 844
+      "ms": 328
     },
     {
       "name": "A second organization cannot reach the first",
       "ok": true,
-      "ms": 10252
+      "ms": 9307
     },
     {
       "name": "Removal ends an open session",
       "ok": true,
-      "ms": 2277
+      "ms": 1870
     },
     {
       "name": "Password reset works and ends old sessions",
       "ok": true,
-      "ms": 3399
+      "ms": 3777
     },
     {
       "name": "Sign-out clears the session and the page",
       "ok": true,
-      "ms": 2560
+      "ms": 1570
     },
     {
       "name": "Nothing private is kept in browser storage",
       "ok": true,
-      "ms": 23
+      "ms": 20
     },
     {
       "name": "Administrator screens load",
       "ok": true,
-      "ms": 4386
+      "ms": 2504
     },
     {
       "name": "No page errors and no sideways scrolling",

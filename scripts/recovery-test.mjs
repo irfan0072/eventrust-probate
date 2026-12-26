@@ -38,5 +38,5 @@ try {
   const bucket = getStorage(app).bucket(`${P}.appspot.com`), back = getStorage(app).bucket('restore-test'); let bytes = 0;
   for (const f of files) { const [buf] = await f.download(); await back.file(f.name).save(buf, { resumable: false }); const [again] = await back.file(f.name).download(); assert.equal(sha(again), sha(buf)); bytes += buf.length; } assert.ok(bucket);
   assert.ok(files.length, 'No file to restore.'); ok(`${files.length} files restored with matching SHA-256 (${bytes} bytes)`); await Promise.all(files.map((f) => back.file(f.name).delete()));
-} finally { await Promise.all([...(await dump(spare)).keys()].map((p) => spare.doc(p).delete())); }
+} finally { await fetch(`http://${FS}/emulator/v1/projects/${P}/databases/restore-test/documents`, { method: 'DELETE' }); assert.equal((await dump(spare)).size, 0); }
 ok('The disposable copy was removed'); process.exit(0);
