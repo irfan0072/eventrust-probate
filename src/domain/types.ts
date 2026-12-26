@@ -35,7 +35,7 @@ export interface Doc {
   id: string; estateId: string; title: string; category: string; version: number; date: string; source: string;
   status: 'missing' | 'received' | 'reviewed'; required: boolean; sections: DocSection[]; fields: ExtractedField[];
   /** Valuations this document supports, linked to asset ids. Drives conflict detection. */
-  valuations: { assetId: string; cents: Cents; section: number }[]; synthetic: boolean;
+  valuations: { assetId: string; cents: Cents; section: number }[]; synthetic: boolean; contentHash?: string;
 }
 export type Priority = 'low' | 'medium' | 'high' | 'critical';
 export interface Task {
@@ -49,19 +49,24 @@ export interface Filing {
 export type Tone = 'Warm' | 'Formal' | 'Concise';
 export interface Message {
   id: string; estateId: string; beneficiaryId: string; to: string; subject: string; body: string; tone: Tone;
-  status: 'draft' | 'in review' | 'simulated outbox'; createdAt: string; updatedAt: string; origin: string; approvedBy?: string;
+  status: 'draft' | 'in review' | 'simulated outbox'; createdAt: string; updatedAt: string; origin: string; submittedById?: string; approvedBy?: string; approvedById?: string;
 }
 export interface ScenarioAdjustments {
   assetValues: Record<string, Cents>; saleCostsCents: Cents; extraClaimsCents: Cents; extraExpensesCents: Cents; reserveDeltaCents: Cents; shares: Record<string, Bps>;
 }
 export interface Scenario {
   id: string; estateId: string; name: string; adjustments: ScenarioAdjustments; createdAt: string;
-  baselineDistributable: Cents; simulatedDistributable: Cents;
+  baselineDistributable: Cents; simulatedDistributable: Cents; baselineDigest?: string;
 }
 export interface Approval {
   estateId: string; status: 'Draft' | 'Review requested' | 'Approved simulation'; fingerprint: string; distributableCents: Cents;
-  requestedBy?: string; requestedAt?: string; approvedBy?: string; approvedAt?: string; note?: string; invalidatedReason?: string;
+  requestedBy?: string; requestedById?: string; requestedAt?: string; approvedBy?: string; approvedById?: string; approvedAt?: string; note?: string; invalidatedReason?: string;
+  /** The exact inputs the reviewer saw. The fingerprint is only a short label for it. */
+  snapshot?: ApprovalSnapshot; history?: ApprovalEvent[];
 }
+export type SnapshotRecord = { label: string } & Record<string, string | number | boolean>;
+export interface ApprovalSnapshot { v: number; policy: Pick<Settings['policy'], 'requireEvidence' | 'requireBeneficiaryVerification' | 'requireObligationVerification'>; records: Record<string, SnapshotRecord> }
+export interface ApprovalEvent { event: 'requested' | 'approved' | 'invalidated' | 'returned'; at: string; actor: string; actorId: string; reason: string; distributableCents: Cents }
 export type AgentId = 'intake' | 'evidence' | 'timeline' | 'financial' | 'communication' | 'governance' | 'orchestrator';
 export type Severity = 'critical' | 'warning' | 'info';
 export type RefType = 'asset' | 'obligation' | 'beneficiary' | 'document' | 'task' | 'filing' | 'message' | 'estate' | 'knowledge' | 'memory';

@@ -1,5 +1,6 @@
 import type { AppState, Asset, AuditEvent, Beneficiary, Doc, DocSection, Estate, Filing, KnowledgeArticle, MemoryFact, Message, Obligation, Settings, Task } from '@/domain/types';
-import { fingerprint, totalsFor } from '@/domain/finance';
+import { totalsFor } from '@/domain/finance';
+import { approvalSnapshot, snapshotDigest } from '@/domain/approval';
 import { runAutomations } from '@/domain/automation';
 import { dayOffset, fmtDate } from '@/domain/util';
 
@@ -194,7 +195,7 @@ export function buildSeed(): AppState {
     scenarios: [], approvals: [], findings: [], runs: [], memory, knowledge, drafts: [], ruleLog: [], audit, settings: defaultSettings(),
   };
   base.assets.forEach((a) => { a.valueCents = Math.round(a.valueCents); });
-  base.approvals = [{ estateId: E5, status: 'Approved simulation', fingerprint: fingerprint({ assets: assets.filter((a) => a.estateId === E5), obligations: obligations.filter((o) => o.estateId === E5), beneficiaries: beneficiaries.filter((b) => b.estateId === E5) }), distributableCents: totalsFor(base, E5).distributableCents, requestedBy: 'Samuel Okafor', requestedAt: at(-45), approvedBy: 'James Rowe', approvedAt: at(-44) }];
+  base.approvals = [{ estateId: E5, status: 'Approved simulation', snapshot: approvalSnapshot(base, E5), fingerprint: snapshotDigest(approvalSnapshot(base, E5)), requestedById: 'demo-samuel-okafor', approvedById: 'demo-james-rowe', distributableCents: totalsFor(base, E5).distributableCents, requestedBy: 'Samuel Okafor', requestedAt: at(-45), approvedBy: 'James Rowe', approvedAt: at(-44) }];
   return runAutomations(base);
 }
 

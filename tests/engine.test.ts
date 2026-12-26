@@ -131,17 +131,17 @@ describe('store workflow', () => {
   beforeEach(() => { useStore.setState({ s: buildSeed(), toasts: [], chat: [] }); });
   const st = () => useStore.getState();
   it('invalidates an approval when finances change', () => {
-    st().setRole('attorney'); expect(st().requestApproval(R, '')).toBe(true); expect(st().approveDistribution(R, '')).toBe(true);
+    st().setRole('executor'); expect(st().requestApproval(R, '')).toBe(true); st().setRole('attorney'); expect(st().approveDistribution(R, '')).toBe(true);
     expect(st().s.approvals.find((a) => a.estateId === R)!.status).toBe('Approved simulation');
     const a = st().s.assets.find((x) => x.id === 'ra-money')!; st().saveAsset({ ...a, valueCents: a.valueCents - 100 });
-    const ap = st().s.approvals.find((x) => x.estateId === R)!; expect(ap.status).toBe('Draft'); expect(ap.invalidatedReason).toContain('Approved simulation'); expect(st().s.audit[0].outcome).toBe('invalidated');
+    const ap = st().s.approvals.find((x) => x.estateId === R)!; expect(ap.status).toBe('Draft'); expect(ap.invalidatedReason).toContain('Money market account: value changed from $88,250.75 to $88,249.75'); expect(st().s.audit[0].before).toBe('Approved simulation'); expect(st().s.audit[0].outcome).toBe('invalidated');
   });
   it('blocks approval requests for the flagship estate', () => { expect(st().requestApproval(E, '')).toBe(false); });
   it('enforces roles in the store', () => { st().setRole('beneficiary'); expect(st().saveAsset({ ...st().s.assets[0], valueCents: 1 })).toBe(false); expect(st().s.assets[0].valueCents).toBe($(850000)); expect(st().s.audit[0].outcome).toBe('blocked'); expect(can('executor', 'distribution.approve')).toBe(false); });
   it('keeps saved scenarios separate from records', () => { const adj = { ...emptyAdjustments(), extraClaimsCents: $(40000) }; expect(st().saveScenario(E, 'Claim', adj)).toBeTruthy(); expect(st().s.scenarios[0].simulatedDistributable).toBe($(1060000)); expect(totalsFor(st().s, E).distributableCents).toBe($(1100000)); });
   it('audits an applied scenario with before and after values', () => { st().applyScenario(E, { ...emptyAdjustments(), assetValues: { 'ew-property': $(775000) } }); const ev = st().s.audit.find((x) => x.action === 'Scenario applied')!; expect([ev.before, ev.after]).toEqual(['$1,100,000', '$1,025,000']); });
   it('requires a manual reference to record a filing', () => { expect(st().advanceFiling('ew-f2', 1)).toBe(true); expect(st().advanceFiling('ew-f2', 1, '')).toBe(false); expect(st().advanceFiling('ew-f2', 1, 'REF-1')).toBe(true); });
-  it('blocks a leaking message at approval', () => { const m = st().s.messages.find((x) => x.id === 'ew-m1')!; st().saveMessage({ ...m, body: 'Olivia receives $385,000. Not legal advice.' }); expect(st().approveMessage('ew-m1')).toBe(false); st().saveMessage({ ...m }); expect(st().approveMessage('ew-m1')).toBe(true); });
+  it('blocks a leaking message at approval', () => { const m = st().s.messages.find((x) => x.id === 'ew-m1')!; const review = () => { st().setRole('executor'); st().submitMessage('ew-m1'); st().setRole('attorney'); return st().approveMessage('ew-m1'); }; st().saveMessage({ ...m, body: 'Olivia receives $385,000. Not legal advice.' }); expect(review()).toBe(false); st().saveMessage({ ...m }); expect(review()).toBe(true); });
   it('rejects invalid input', () => { expect(st().saveEstate({ decedent: '' })).toBeNull(); expect(st().saveBeneficiary({ ...st().s.beneficiaries[0], email: 'nope' })).toBe(false); });
   it('completes and reopens tasks', () => { st().toggleTask('ew-t2'); expect(st().s.tasks.find((t) => t.id === 'ew-t2')!.status).toBe('done'); st().toggleTask('ew-t2'); expect(st().s.tasks.find((t) => t.id === 'ew-t2')!.status).toBe('open'); });
 });

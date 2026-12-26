@@ -88,18 +88,6 @@ export function simulate(slice: Pick<Slice, 'assets' | 'obligations' | 'benefici
   return { assets, obligations, beneficiaries, totals: computeTotals(assets, obligations, beneficiaries) };
 }
 
-/** Identifies the exact financial inputs an approval was granted for. */
-export function fingerprint(slice: Pick<Slice, 'assets' | 'obligations' | 'beneficiaries'>): string {
-  const src = JSON.stringify([
-    slice.assets.map((a) => [a.id, a.valueCents, a.inclusion, a.verified, a.evidenceIds.length]),
-    slice.obligations.map((o) => [o.id, o.kind, o.amountCents, o.status, o.verified]),
-    slice.beneficiaries.map((b) => [b.id, b.shareBps, b.verified]),
-  ]);
-  let h = 2166136261;
-  for (let i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return (h >>> 0).toString(16);
-}
-
 export function findDuplicates(assets: Asset[]): [Asset, Asset][] {
   const out: [Asset, Asset][] = [];
   const live = assets.filter((a) => a.inclusion !== 'excluded');

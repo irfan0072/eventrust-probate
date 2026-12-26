@@ -1,5 +1,7 @@
 import type { AppState, Finding, RuleId, Task } from './types';
-import { approvalBlockers, estateSlice, fingerprint, totalsFor } from './finance';
+import { approvalBlockers, estateSlice, totalsFor } from './finance';
+import { approvalChanges, endReview, type Person } from './approval';
+import { demoPerson } from './permissions';
 import { valuationConflicts } from './readiness';
 import { dayOffset, daysUntil, uid, usd } from './util';
 
@@ -26,7 +28,7 @@ const INTAKE = [
  * Runs every enabled rule and returns a new state. Idempotent: each effect is keyed by a stable rule identifier,
  * so running it again on unchanged data produces no new tasks, findings or log entries.
  */
-export function runAutomations(input: AppState): AppState {
+export function runAutomations(input: AppState, who: Person = demoPerson(input.role)): AppState {
   const s: AppState = { ...input, tasks: input.tasks.map((t) => ({ ...t })), findings: [...input.findings], ruleLog: [...input.ruleLog], approvals: input.approvals.map((a) => ({ ...a })), audit: [...input.audit] };
   const on = s.settings.rules, now = new Date().toISOString(), logged = new Set(s.ruleLog.map((l) => l.key));
   const log = (ruleId: RuleId, key: string, estateId: string, trigger: string, result: string) => {
@@ -67,12 +69,13 @@ export function runAutomations(input: AppState): AppState {
     }
     const approval = s.approvals.find((a) => a.estateId === est.id);
     if (approval && approval.status !== 'Draft') {
-      const fp = fingerprint(e);
-      if (fp !== approval.fingerprint) {
-        const was = approval.status, total = totalsFor(s, est.id).distributableCents;
-        Object.assign(approval, { status: 'Draft', invalidatedReason: `Records changed after "${was}". Distributable moved from ${usd(approval.distributableCents)} to ${usd(total)}.`, approvedBy: undefined, approvedAt: undefined });
-        s.audit.unshift({ id: uid('evt'), at: now, role: s.role, actor: 'Automation', estateId: est.id, action: 'Approval invalidated', recordType: 'approval', recordId: est.id, record: 'Distribution approval', before: was, after: 'Draft', source: 'Rule: Recalculate and invalidate', outcome: 'invalidated' });
-        log('recalculate', `invalidate:${est.id}:${fp}`, est.id, 'Financial inputs changed', `Approval returned to Draft (was ${was})`);
+      const changes = approvalChanges(s, approval), blockers = changes.length ? [] : approvalBlockers(s, est.id);
+      if (changes.length || blockers.length) {
+        const was = approval.status, total = totalsFor(s, est.id).distributableCents, list = changes.length ? changes : blockers.map((b) => b.message.replace(/\.$/, ''));
+        const reason = `${list.slice(0, 3).join('. ')}${list.length > 3 ? `. ${list.length - 3} more changes` : ''}. ${total === approval.distributableCents ? 'The total did not change' : `Distributable moved from ${usd(approval.distributableCents)} to ${usd(total)}`}. Request a new review.`;
+        endReview(approval, 'invalidated', who, reason, now, total);
+        s.audit.unshift({ id: uid('evt'), at: now, role: s.role, actor: who.name, estateId: est.id, action: 'Approval invalidated', recordType: 'approval', recordId: est.id, record: 'Distribution approval', before: was, after: `Draft. ${reason}`, source: 'Rule: Recalculate and invalidate', outcome: 'invalidated' });
+        log('recalculate', `invalidate:${est.id}:${now}`, est.id, 'Reviewed records changed', `Approval returned to Draft (was ${was})`);
       }
     }
     if (e.beneficiaries.length) {
