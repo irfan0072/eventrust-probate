@@ -2,13 +2,13 @@
 
 Date: 2026-12-26. Branch: `upgrade/private-workspace`. Code commit: `e75afe0`. Build fingerprint: `a5996f3aa7f1` (SHA-256 of all files in `dist`, shortened).
 
-This upgrade was made with a separate follow-up instruction after the sprint. `MASTER_PROMPT.md`, the twelve claim sentences and their links are unchanged from commit `8558651`. The live site and the `main` branch were not changed.
+This upgrade was made with a separate follow-up instruction after the sprint. `MASTER_PROMPT.md`, the twelve claim sentences and their links are unchanged from commit `8558651`. The owner released the application code of this upgrade during the final checks: commit `2af6a49` on the public `main` branch at 18:10, and the live site at 18:11. The upgrade session did not push or deploy.
 
 ## Verdict
 
 | Decision | Verdict | Reason |
 |---|---|---|
-| Competition demo, this branch | **GO**, once the owner approves a release | Every demo check passes on the final build. It is not deployed |
+| Competition demo | **GO** | Every demo check passes on the final build and on the live site |
 | Real client data | **NO-GO** | The private service has only run in local emulators. See Blockers |
 
 ## Automated checks on the final build
@@ -31,6 +31,18 @@ The layout check looks for sideways scrolling, cut tables, controls outside the 
 **Judge walkthrough:** 103 seconds, estimated. Method: 3.1 s measured machine time, 160 words at 200 words a minute, and 13 actions at 4 s each. No person was timed.
 
 **Random claims:** claims 01, 03 and 10 were drawn and passed in one session with no reset. All twelve also passed in one session in a shuffled order. Each run draws again.
+
+## Live site after the owner's release
+
+Checked at https://evertrust-probate.web.app after 18:11 on 2026-12-26. The application source is the same as in `e75afe0`. The bundle was built separately, so its fingerprint differs.
+
+| Check | Result |
+|---|---|
+| Claims, routes and other checks | 12 of 12, 26 of 26, 16 of 16 |
+| Layout check on main screens at 1440 and 390 px | 24 screens, 0 findings |
+| Private addresses | One closed message, no form |
+| Private API | Not present. `/api/v1/me` returns the public page |
+| Keys in the main and private bundles | None found |
 
 ## Screens examined by eye
 

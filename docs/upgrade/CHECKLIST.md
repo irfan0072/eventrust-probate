@@ -21,8 +21,8 @@ Status: `todo`, `doing`, `done` (with the evidence that proves it) or `blocked` 
 | 12 | Three random claims in one session, no reset | Browser run | done | `three` and `twelve` checks |
 | 13 | Visual review of every distinct screen | Screenshots opened and inspected, defects logged | done | 79 demo screens and 30 private screens at two widths. 14 defects logged and repaired |
 | 14 | Final suite on the final build | Everything rerun after the last repair | done | Build `a5996f3aa7f1`, all suites rerun |
-| 15 | QA report, setup steps, go or no-go | `docs/upgrade/QA_REPORT.md` | done | Demo GO after owner approval. Real client data NO-GO |
+| 15 | QA report, setup steps, go or no-go | `docs/upgrade/QA_REPORT.md` | done | Demo GO, released by the owner. Real client data NO-GO |
 
 Decisions that stay fixed: calculations are deterministic, people decide, private features fail closed, nothing is deployed without permission.
 
-Outstanding, all outside this branch: release approval, a paid Firebase project, a malware scanner, live SMS and email checks, managed backups, an independent security test. See `QA_REPORT.md`.
+Outstanding, all outside this branch: a paid Firebase project, a malware scanner, live SMS and email checks, managed backups, an independent security test. See `QA_REPORT.md`.
